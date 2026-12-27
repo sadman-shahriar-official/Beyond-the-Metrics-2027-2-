@@ -3936,6 +3936,117 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
 .m-compSub,.m-compChev{transition:none}
 }
 
+/* ===== mobile alignment edition: no arrows, ARENA prize pool,
+   balanced wraps, every box on one grid, PC reg-to-end =====
+   Mobile only (<900px); desktop untouched. Static CSS only. */
+@media(max-width:899px){
+/* wraps: balanced headings, no orphan last words in prose */
+.m-h2,.m-cardDesc,.m-tlName,.m-formCard h3{text-wrap:balance}
+.m-lede,.m-steps li,.m-info p,.m-faq details p,.m-formHint,.m-ca small,.m-caWarn,.m-regNext,.m-heroSub{text-wrap:pretty}
+/* top bar: brand, menu and Register on one centre line */
+.m-top{align-items:center}
+.m-menuBtn,.m-regPill{min-height:42px;height:42px}
+.m-brand span{line-height:1.25}
+/* menu sheet: clean rows, plus toggle, prizes right-aligned */
+.m-sheet button.m-navRow,.m-sheet a.m-navRow{align-items:center;min-height:50px;padding:10px 2px}
+.m-sheet .m-navRow small{width:24px;flex:none}
+.m-compChev{margin-left:auto;width:30px;height:30px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(227,207,255,.45);border-radius:50%;font-size:1rem!important;line-height:1;color:#E9B8FF;transition:transform .3s ease,background .3s ease}
+.m-compBtn[aria-expanded="true"] .m-compChev{transform:rotate(45deg);background:#AA0BE2;border-color:#AA0BE2;color:#fff}
+.m-sheetSegs small{width:24px}
+.m-sheetSegs b{font-variant-numeric:tabular-nums;text-align:right}
+.m-compAll{justify-content:center;text-align:center}
+/* hero lines never wrap, never orphan */
+.m-eyebrow{justify-content:center;font-size:clamp(.52rem,2.75vw,.64rem);letter-spacing:.13em}
+.m-finaleLine{font-size:clamp(.62rem,3.3vw,.72rem);padding:8px 16px}
+/* total prize pool in the ARENA design: outlined display type,
+   solid taka sign, magenta neon glow inside the outline */
+.m-poolRow{display:flex;flex-direction:column;align-items:center;margin-top:26px}
+.m-poolLbl{display:flex;align-items:center;gap:14px;width:min(340px,88%);background:none;box-shadow:none;padding:0;color:#E9B8FF;font-size:.68rem;font-weight:600;letter-spacing:.34em;text-indent:.34em;white-space:nowrap}
+.m-poolLbl::before,.m-poolLbl::after{content:"";flex:1;height:1px}
+.m-poolLbl::before{background:linear-gradient(90deg,transparent,#C30FFE)}
+.m-poolLbl::after{background:linear-gradient(90deg,#C30FFE,transparent)}
+.m-poolAmt{margin-top:10px;display:flex;align-items:baseline;justify-content:center;gap:.06em;font-size:clamp(3.05rem,15.6vw,4.7rem);line-height:1.04;white-space:nowrap;text-shadow:none}
+.m-poolTk{transform:translateY(.045em);color:#C30FFE;text-shadow:0 0 26px rgba(195,15,254,.65)}
+.m-poolOut{color:transparent;-webkit-text-stroke:2px #E9B8FF;text-shadow:0 0 30px rgba(195,15,254,.5);letter-spacing:.01em}
+.m-heroSub{text-align:center}
+.m-heroSub b{white-space:nowrap}
+/* countdown: four equal cells, optically centred labels */
+.m-countHead{justify-content:center;gap:12px;white-space:nowrap;font-size:clamp(.58rem,3vw,.68rem)}
+.m-countGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m-countGrid span{text-indent:.26em}
+/* section heads on the page grid */
+.m-kick{white-space:nowrap}
+.m-kick .m-kno{font-variant-numeric:tabular-nums}
+.m-groupHead{align-items:center}
+.m-groupHead h3{font-size:clamp(.82rem,4.2vw,.95rem);letter-spacing:.1em}
+.m-groupHead small{letter-spacing:.14em}
+/* cards: content edges match the section text edge exactly */
+.m-card{padding:30px 20px 26px}
+.m-segLogo{margin-left:0}
+.m-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+.m-meta .m-prize{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:center;gap:12px;padding:2px 0 4px;background:none}
+.m-meta div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:10px 6px;border-radius:16px}
+.m-meta div b{white-space:nowrap}
+.m-meta div span{margin:0;white-space:nowrap;letter-spacing:.1em}
+.m-rounds summary{display:flex;width:100%;justify-content:space-between;gap:12px;padding:0 8px 0 18px;box-sizing:border-box}
+.m-rounds summary .m-chev{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(227,207,255,.5);border-radius:50%;font-size:1rem;line-height:1;transition:transform .3s ease,background .3s ease}
+.m-rounds[open] summary .m-chev{transform:rotate(45deg);background:#AA0BE2;border-color:#AA0BE2}
+.m-rounds li{align-items:baseline}
+.m-rounds li::before{flex:none;width:24px}
+.m-cardActs{display:grid;grid-template-columns:.8fr 1.2fr;gap:9px}
+.m-cardActs .m-btn{width:100%;white-space:nowrap;font-size:clamp(.76rem,3.5vw,.86rem);padding:6px 8px}
+.m-cardActs .m-btn:only-child{grid-column:1/-1}
+/* timeline: finale on one line, dates never wrap */
+.m-tlDate{white-space:nowrap}
+.m-tl li.m-finale .m-tlName{white-space:nowrap;font-size:clamp(1.28rem,6.1vw,1.62rem)}
+/* champions + brands: equal tiles, centred tags */
+.m-champGrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.m-champTag{white-space:nowrap;font-size:clamp(.56rem,2.9vw,.72rem)}
+.m-champGrid .m-champTag{font-size:clamp(.5rem,2.6vw,.6rem);padding:5px 9px}
+.m-tapHint{text-align:center}
+.m-brandGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* registration to the end: the PC background design —
+   mist registration, mist questions, deep PC footer */
+.m-regSec{background:radial-gradient(ellipse 55% 40% at 92% 0%,rgba(195,15,254,.28),transparent 60%),radial-gradient(ellipse 50% 38% at 0% 90%,rgba(174,13,247,.30),transparent 60%),linear-gradient(180deg,#F7F0FF,#EAD9FF)}
+#m-faq{background:radial-gradient(ellipse 50% 45% at 100% 10%,rgba(170,11,226,.16),transparent 60%),linear-gradient(180deg,#EAD9FF,#F6EFFF)}
+.m-foot{background:radial-gradient(ellipse 65% 60% at 50% 0%,rgba(170,11,226,.38),transparent 65%),linear-gradient(180deg,#22073F,#180430);border-top:1px solid rgba(227,207,255,.22)}
+/* registration boxes: fees and totals on one right edge */
+.m-steps li{align-items:flex-start}
+.m-steps li::before{margin-top:1px}
+.m-note{text-align:center}
+.m-ck{align-items:center}
+.m-ckFee{font-variant-numeric:tabular-nums;text-align:right}
+.m-ca{align-items:flex-start}
+.m-ca .m-ckBox{margin-top:2px}
+.m-total{align-items:flex-end}
+.m-totalAmt{font-variant-numeric:tabular-nums;text-align:right}
+.m-break span span:last-child{font-variant-numeric:tabular-nums}
+.m-regGo{white-space:nowrap;font-size:clamp(.86rem,4vw,.95rem)}
+.m-fpRow{align-items:center}
+.m-fpBtn{white-space:nowrap}
+.m-feeRow{align-items:baseline}
+.m-feeRow b{font-variant-numeric:tabular-nums;text-align:right}
+.m-faq summary{align-items:center}
+.m-faq summary .m-plus{line-height:1}
+/* footer: two equal link columns, aligned contact block */
+.m-footLinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.m-dept{align-items:center}
+.m-pres a{white-space:nowrap}
+.m-footBase{text-wrap:balance}
+/* bottom bar: full text, no ellipsis, centred Register */
+.m-bottomTxt b,.m-bottomTxt span{white-space:nowrap;overflow:visible;text-overflow:clip}
+.m-bottomTxt b{font-size:clamp(.78rem,3.7vw,.86rem)}
+.m-bottomTxt span{font-size:clamp(.66rem,3.2vw,.72rem)}
+.m-bottom .m-btn{white-space:nowrap}
+/* overlays: word buttons instead of arrow glyphs */
+#mRbDl{width:auto;padding:0 14px}
+.m-lbNav button{width:auto;min-width:76px;height:48px;border-radius:999px;padding:0 20px;font-size:.88rem;font-weight:600}
+.m-viewHead b{text-overflow:clip}
+}
+@media(max-width:899px) and (prefers-reduced-motion:reduce){
+.m-compChev,.m-rounds summary .m-chev{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -3951,25 +4062,25 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
 <div class="m-sheet" id="mSheet" aria-hidden="true">
   <div class="m-sheetCard" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="m-sheetHead"><b>Beyond the Metrics · Season 4</b><button type="button" class="m-x" id="mSheetClose" aria-label="Close menu">✕</button></div>
-    <button type="button" class="m-navRow m-compBtn" id="mCompBtn" aria-expanded="false" aria-controls="mCompSub"><small>01</small>Competitions<span class="m-arr m-compChev" aria-hidden="true">▼</span></button>
+    <button type="button" class="m-navRow m-compBtn" id="mCompBtn" aria-expanded="false" aria-controls="mCompSub"><small>01</small>Competitions<span class="m-arr m-compChev" aria-hidden="true">+</span></button>
     <div class="m-compSub" id="mCompSub"><div class="m-compSubIn">
       <p class="m-sheetGroup">University Based</p>
       <div class="m-sheetSegs">
-        <a href="#m-card0" aria-label="BizMetrics, champion prize ৳2,00,000"><small>01</small><span>BizMetrics</span><b>৳2,00,000</b><i aria-hidden="true">›</i></a>
-        <a href="#m-card1" aria-label="AdMetrics, champion prize ৳60,000"><small>02</small><span>AdMetrics</span><b>৳60,000</b><i aria-hidden="true">›</i></a>
-        <a href="#m-card2" aria-label="PitchMetrics, champion prize ৳30,000"><small>03</small><span>PitchMetrics</span><b>৳30,000</b><i aria-hidden="true">›</i></a>
+        <a href="#m-card0" aria-label="BizMetrics, champion prize ৳2,00,000"><small>01</small><span>BizMetrics</span><b>৳2,00,000</b></a>
+        <a href="#m-card1" aria-label="AdMetrics, champion prize ৳60,000"><small>02</small><span>AdMetrics</span><b>৳60,000</b></a>
+        <a href="#m-card2" aria-label="PitchMetrics, champion prize ৳30,000"><small>03</small><span>PitchMetrics</span><b>৳30,000</b></a>
       </div>
       <p class="m-sheetGroup">School/College Based</p>
       <div class="m-sheetSegs">
-        <a href="#m-card3" aria-label="QuizMetrics, champion prize ৳8,000"><small>04</small><span>QuizMetrics</span><b>৳8,000</b><i aria-hidden="true">›</i></a>
-        <a href="#m-card4" aria-label="PosterMetrics, champion prize ৳5,000"><small>05</small><span>PosterMetrics</span><b>৳5,000</b><i aria-hidden="true">›</i></a>
+        <a href="#m-card3" aria-label="QuizMetrics, champion prize ৳8,000"><small>04</small><span>QuizMetrics</span><b>৳8,000</b></a>
+        <a href="#m-card4" aria-label="PosterMetrics, champion prize ৳5,000"><small>05</small><span>PosterMetrics</span><b>৳5,000</b></a>
       </div>
-      <a class="m-compAll" href="#m-comp">View all competitions <span aria-hidden="true">→</span></a>
+      <a class="m-compAll" href="#m-comp">View all competitions</a>
     </div></div>
-    <a class="m-navRow" href="#m-time"><small>02</small>Timeline<span class="m-arr">→</span></a>
-    <a class="m-navRow" href="#m-seasons"><small>03</small>Season 3<span class="m-arr">→</span></a>
-    <a class="m-navRow" href="#m-register"><small>04</small>Register<span class="m-arr">→</span></a>
-    <a class="m-navRow" href="#m-faq"><small>05</small>Questions<span class="m-arr">→</span></a>
+    <a class="m-navRow" href="#m-time"><small>02</small>Timeline</a>
+    <a class="m-navRow" href="#m-seasons"><small>03</small>Season 3</a>
+    <a class="m-navRow" href="#m-register"><small>04</small>Register</a>
+    <a class="m-navRow" href="#m-faq"><small>05</small>Questions</a>
   </div>
 </div>
 
@@ -3981,11 +4092,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
   <p class="m-finaleLine">One grand finale · <b>22 Jan 2027 · IUT</b></p>
   <div class="m-poolRow">
     <p class="m-poolLbl">Total prize pool</p>
-    <p class="m-poolAmt" id="mPool">৳6,60,000</p>
+    <p class="m-poolAmt" id="mPool" aria-label="6,60,000 taka"><span class="m-poolTk" aria-hidden="true">৳</span><span class="m-poolOut" aria-hidden="true">6,60,000</span></p>
   </div>
   <div class="m-heroCtas">
-    <a class="m-btn m-btnGo" href="#m-register" data-m-reg id="mHeroReg">Register now →</a>
-    <a class="m-compLink" href="#m-comp">See the 5 competitions ↓</a>
+    <a class="m-btn m-btnGo" href="#m-register" data-m-reg id="mHeroReg">Register now</a>
+    <a class="m-compLink" href="#m-comp">See the 5 competitions</a>
   </div>
   <p class="m-heroSub">Registration is open until <b>31 December 2026</b>.</p>
   <div class="m-count" id="mCount">
@@ -4026,12 +4137,12 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
       <div><b>Teams of 2–4</b><span>Who can enter</span></div>
       <div><b>৳680</b><span>Registration fee</span></div>
     </div>
-    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Online case</li><li>Round 2: Online presentation</li><li>Final: Presentation at IUT</li></ol>
     </details>
     <div class="m-cardActs">
       <button type="button" class="m-btn m-ruleBtn" data-m-rule="0" aria-haspopup="dialog" aria-label="Read the BizMetrics rulebook">Rulebook</button>
-      <button type="button" class="m-btn m-btnGo" data-m-pick="0">Register for BizMetrics →</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="0">Register for BizMetrics</button>
     </div>
   </article>
 
@@ -4045,12 +4156,12 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
       <div><b>Teams of 2–4</b><span>Who can enter</span></div>
       <div><b>৳580</b><span>Registration fee</span></div>
     </div>
-    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Online case &amp; OVC</li><li>Final: Decided by live vote</li></ol>
     </details>
     <div class="m-cardActs">
       <button type="button" class="m-btn m-ruleBtn" data-m-rule="1" aria-haspopup="dialog" aria-label="Read the AdMetrics rulebook">Rulebook</button>
-      <button type="button" class="m-btn m-btnGo" data-m-pick="1">Register for AdMetrics →</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="1">Register for AdMetrics</button>
     </div>
   </article>
 
@@ -4064,12 +4175,12 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
       <div><b>Individuals</b><span>Who can enter</span></div>
       <div><b>৳480</b><span>Registration fee</span></div>
     </div>
-    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Video pitch</li><li>Round 2: Online group discussion</li><li>Final: Corporate debate</li></ol>
     </details>
     <div class="m-cardActs">
       <button type="button" class="m-btn m-ruleBtn" data-m-rule="2" aria-haspopup="dialog" aria-label="Read the PitchMetrics rulebook">Rulebook</button>
-      <button type="button" class="m-btn m-btnGo" data-m-pick="2">Register for PitchMetrics →</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="2">Register for PitchMetrics</button>
     </div>
   </article>
 
@@ -4085,12 +4196,12 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
       <div><b>Teams of 3</b><span>Who can enter</span></div>
       <div><b>৳450</b><span>Registration fee</span></div>
     </div>
-    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Written Olympiad</li><li>Final: Buzzer round</li></ol>
     </details>
     <div class="m-cardActs">
       <button type="button" class="m-btn m-ruleBtn" data-m-rule="3" aria-haspopup="dialog" aria-label="Read the QuizMetrics rulebook">Rulebook</button>
-      <button type="button" class="m-btn m-btnGo" data-m-pick="3">Register for QuizMetrics →</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="3">Register for QuizMetrics</button>
     </div>
   </article>
 
@@ -4104,11 +4215,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
       <div><b>Teams of 3</b><span>Who can enter</span></div>
       <div><b>৳310</b><span>Registration fee</span></div>
     </div>
-    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Selection of topic from the rulebook</li><li>Final: Judged on design, creativity and presentation on campus</li></ol>
     </details>
     <div class="m-cardActs">
-      <button type="button" class="m-btn m-btnGo" data-m-pick="4">Register for PosterMetrics →</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="4">Register for PosterMetrics</button>
     </div>
   </article>
 </div></section>
@@ -4242,7 +4353,7 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
       <b class="m-totalAmt" id="mTotalAmt">৳0</b>
     </div>
     <p class="m-err" id="mErr" role="alert"></p>
-    <a class="m-btn m-btnGo m-regGo" id="mRegBtn" href="#m-register" target="_blank" rel="noopener" aria-disabled="true">Register →</a>
+    <a class="m-btn m-btnGo m-regGo" id="mRegBtn" href="#m-register" target="_blank" rel="noopener" aria-disabled="true">Register</a>
     <p class="m-regNext" id="mRegNext">Pick a competition above — each competition has its own registration form.</p>
     <div class="m-panel" id="mPanel" hidden></div>
   </form>
@@ -4316,8 +4427,8 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
 </footer>
 
 <div class="m-bottom" id="mBottom">
-  <div class="m-bottomTxt"><b id="mBottomTitle">Registration closes 31 Dec</b><span id="mBottomSub">Five competitions · ৳6,60,000 prize pool</span></div>
-  <a class="m-btn m-btnGo" href="#m-register" data-m-reg>Register →</a>
+  <div class="m-bottomTxt"><b id="mBottomTitle">Registration closes 31 Dec</b><span id="mBottomSub">৳6,60,000 total prize pool</span></div>
+  <a class="m-btn m-btnGo" href="#m-register" data-m-reg>Register</a>
 </div>
 
 <div class="m-view" id="mRb" role="dialog" aria-modal="true" aria-labelledby="mRbTitle" hidden>
@@ -4326,7 +4437,7 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <span class="m-viewCount" id="mRbCount" aria-hidden="true"></span>
     <button type="button" class="m-viewBtn m-icon" id="mRbZoom" aria-label="Zoom in" aria-pressed="false">＋</button>
     <a class="m-viewBtn" id="mRbOpen" href="#" target="_blank" rel="noopener">Open PDF</a>
-    <a class="m-viewBtn m-icon" id="mRbDl" href="#" download aria-label="Download the rulebook PDF">↓</a>
+    <a class="m-viewBtn m-icon" id="mRbDl" href="#" download aria-label="Download the rulebook PDF">Save</a>
     <button type="button" class="m-viewBtn m-icon" id="mRbClose" aria-label="Close rulebook">✕</button>
   </div>
   <div class="m-rbScroll" id="mRbScroll" tabindex="0" aria-label="Rulebook pages, scroll to read">
@@ -4343,9 +4454,9 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
   </div>
   <figure class="m-lbFig"><img id="mLbImg" alt="" decoding="async"></figure>
   <div class="m-lbNav">
-    <button type="button" id="mLbPrev" aria-label="Previous photo">‹</button>
+    <button type="button" id="mLbPrev" aria-label="Previous photo">Prev</button>
     <span class="m-lbDots" id="mLbDots" aria-hidden="true"></span>
-    <button type="button" id="mLbNext" aria-label="Next photo">›</button>
+    <button type="button" id="mLbNext" aria-label="Next photo">Next</button>
   </div>
 </div>
 </div>
@@ -6922,7 +7033,9 @@ function tick(){
   var plain=(open?'Registration closes in ':'Grand finale in ')+d+' days, '+h+' hours, '+m+' minutes';
   if(csr.textContent!==plain)csr.textContent=plain;
   var bt=$('#mBottomTitle');
-  var bTxt=open?('Registration closes 31 Dec · '+d+(d===1?' day':' days')+' left'):'Grand finale · 22 Jan 2027';
+  var bTxt=open?'Registration closes 31 Dec':'Grand finale · 22 Jan 2027';
+  var bs=$('#mBottomSub'),bSub=open?(d+(d===1?' day':' days')+' left · ৳6,60,000 prize pool'):'Five competitions · IUT';
+  if(bs&&bs.textContent!==bSub)bs.textContent=bSub;
   if(bt.textContent!==bTxt)bt.textContent=bTxt;
 }
 (function loop(){tick();setTimeout(loop,1025-(Date.now()%1000))})();
@@ -6982,7 +7095,7 @@ function sync(){
   var ready=chosen.length>0&&idx.every(function(i){return segOpen(i)});
   btn.setAttribute('aria-disabled',ready?'false':'true');
   btn.href=single?FORMS[idx[0]]:'#m-register';
-  btn.textContent=idx.length>1?'Complete your registrations →':'Register →';
+  btn.textContent=idx.length>1?'Complete your registrations':'Register';
   $('#mRegNext').innerHTML=!chosen.length?'Pick a competition above — each competition has its own registration form.'
     :single?'Opens the official <b>'+chosen[0].n+'</b> registration form in a new tab — <b>team details and payment</b> are completed there.'
     :'Each competition has its own form — tap <b>Complete your registrations</b> and complete one form per competition.';
@@ -7015,7 +7128,7 @@ function showPanel(){
       var c=C[i];
       return '<div class="m-fpRow"><span><b>'+c.n+'</b><small>Fee '
         +(caOn()?'<s>'+tk(c.fee)+'</s> '+tk(c.fee-caOff(c))+' with CA reference':tk(c.fee))
-        +'</small></span><a class="m-fpBtn" href="'+FORMS[i]+'" target="_blank" rel="noopener">Open form →</a></div>';
+        +'</small></span><a class="m-fpBtn" href="'+FORMS[i]+'" target="_blank" rel="noopener">Open form</a></div>';
     }).join('');
   panel.hidden=false;
   /* Open-form buttons never change after a tap: the site cannot
@@ -7085,7 +7198,7 @@ function applyState(){
   $$('[data-m-pick]').forEach(function(b){
     var i=+b.getAttribute('data-m-pick'),o=segOpen(i);
     b.disabled=!o;
-    b.textContent=o?'Register for '+C[i].n+' →':'Registration closed';
+    b.textContent=o?'Register for '+C[i].n:'Registration closed';
     b.classList.toggle('m-off',!o);
   });
   C.forEach(function(c,i){
@@ -7095,7 +7208,7 @@ function applyState(){
   });
   $('#mCa').disabled=(p==='closed');
   var hero=$('#mHeroReg');
-  hero.textContent=open?'Register →':'Registration closed';
+  hero.textContent=open?'Register now':'Registration closed';
   hero.classList.toggle('m-off',!open);
   $$('[data-m-reg]').forEach(function(a){
     if(a!==hero)a.textContent=open?'Register':'Registration closed';
