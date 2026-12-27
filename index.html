@@ -4047,6 +4047,72 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
 .m-compChev,.m-rounds summary .m-chev{transition:none}
 }
 
+/* ===== mobile colour-switch edition: alternating dark / bright =====
+   Mobile only (<900px); desktop untouched. The hero — including the
+   white total-prize-pool design — is not recoloured. Segment ribbons
+   now switch bright, deep, bright, deep, bright (Biz, Ad, Pitch,
+   Quiz, Poster) and the sections below keep the rhythm: timeline
+   bright, champions deep, brands bright, then the mist registration
+   / questions and deep footer exactly as they were. Under each
+   champion prize a prize ladder shows the other confirmed money as
+   metric bars scaled to the champion amount; Quiz/Poster show the
+   champion prize only, as no runner-up amounts are confirmed.
+   Static CSS only — no new loops, assets or scripts. */
+@media(max-width:899px){
+/* --- prize ladder under the champion prize --- */
+.m-meta .m-ladder{grid-column:1/-1;display:block;background:rgba(19,2,39,.30);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:13px 16px 12px;text-align:left}
+.m-ladderRow{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:11px;margin:0;padding:5px 0}
+.m-ladderRow+.m-ladderRow{border-top:1px dashed rgba(255,255,255,.22)}
+.m-meta .m-ladder .m-ladderLbl{margin:0;font-size:.6rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.92);white-space:normal;line-height:1.35}
+.m-meta .m-ladder .m-ladderBar{position:relative;display:block;height:8px;margin:0;border-radius:99px;background:rgba(19,2,39,.42);overflow:visible}
+.m-ladderBar i{position:absolute;left:0;top:0;height:100%;width:var(--w,50%);border-radius:99px;background:linear-gradient(90deg,#E9B8FF,#fff)}
+.m-ladderBar i::after{content:"";position:absolute;right:-3px;top:50%;width:9px;height:9px;background:#fff;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 10px rgba(255,255,255,.75)}
+.m-meta .m-ladder b{font-family:Montserrat,Poppins,sans-serif;font-weight:600;font-size:.9rem;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.m-ladderBen .m-ladderBar i{background:repeating-linear-gradient(90deg,#fff 0 7px,rgba(255,255,255,.45) 7px 12px)}
+/* --- deep ribbons: AdMetrics + QuizMetrics switch to dark --- */
+#m-card1,#m-card3{background:radial-gradient(85% 52% at 94% -6%,rgba(195,15,254,.42),transparent 60%),radial-gradient(70% 46% at -10% 108%,rgba(105,8,169,.65),transparent 62%),linear-gradient(155deg,#130227 0%,#240845 56%,#3D0A63 100%)}
+#m-card1::before,#m-card3::before{-webkit-text-stroke:2px rgba(195,15,254,.42)}
+#m-card1 .m-cardTag,#m-card3 .m-cardTag{background:linear-gradient(120deg,#AA0BE2,#C30FFE);color:#fff;box-shadow:0 6px 18px rgba(195,15,254,.45)}
+#m-card1 .m-meta div,#m-card3 .m-meta div{background:rgba(255,255,255,.09)}
+#m-card1 .m-meta .m-prize,#m-card3 .m-meta .m-prize{background:none}
+#m-card1 .m-meta .m-prize b,#m-card3 .m-meta .m-prize b{color:#fff;text-shadow:0 0 26px rgba(195,15,254,.65),0 4px 0 rgba(19,2,39,.4)}
+#m-card1 .m-meta .m-ladder{background:rgba(255,255,255,.07);border-color:rgba(227,207,255,.3)}
+#m-card1 .m-ladderRow+.m-ladderRow{border-top-color:rgba(227,207,255,.2)}
+#m-card1 .m-ladderBar{background:rgba(255,255,255,.14)}
+#m-card1 .m-ladderBar i{background:linear-gradient(90deg,#6908A9,#AA0BE2 55%,#C30FFE)}
+#m-card1 .m-ladderBen .m-ladderBar i{background:repeating-linear-gradient(90deg,#C30FFE 0 7px,rgba(195,15,254,.4) 7px 12px)}
+#m-card1 .m-ladderBar i::after{background:#E9B8FF;box-shadow:0 0 12px rgba(195,15,254,.9)}
+#mRoot #m-card1 .m-cardActs .m-btnGo,#mRoot #m-card3 .m-cardActs .m-btnGo{background:linear-gradient(120deg,#6908A9,#AA0BE2 52%,#C30FFE);color:#fff;border:0;box-shadow:0 12px 30px rgba(195,15,254,.5)}
+#m-card1 .m-rounds summary,#m-card3 .m-rounds summary{border-color:rgba(227,207,255,.55)}
+#m-card1 .m-rounds[open] summary .m-chev,#m-card3 .m-rounds[open] summary .m-chev{background:#C30FFE;border-color:#C30FFE}
+/* --- rest of the site keeps switching --- */
+/* timeline: bright */
+#m-time{background:radial-gradient(85% 34% at 94% -4%,rgba(246,239,255,.4),transparent 58%),linear-gradient(165deg,#7D12C4 0%,#AA0BE2 54%,#C30FFE 108%);color:#fff;padding-bottom:56px}
+#m-time .m-kick{color:#fff}
+#m-time .m-kick::before{background:#fff}
+#m-time .m-kick .m-kno{color:rgba(255,255,255,.78)}
+#m-time .m-h2 .m-hl{color:#2A0750}
+#m-time .m-tl::before{background:rgba(255,255,255,.38)}
+#m-time .m-tlFill{background:linear-gradient(180deg,#2A0750,#130227)}
+#m-time .m-tl li::before{background:#AA0BE2;border-color:#fff}
+#m-time .m-tlDate{color:rgba(255,255,255,.9)}
+#m-time .m-tlName{color:#fff}
+#m-time .m-tl li.m-finale{background:linear-gradient(140deg,#130227,#2A0750 62%,#3D0A63);border-color:rgba(255,255,255,.55);box-shadow:0 18px 40px -18px rgba(42,7,80,.8)}
+#m-time .m-tl li.m-finale::before{background:#C30FFE;border-color:#fff}
+#m-time .m-tl li.m-finale .m-tlDate{color:#E9B8FF}
+#m-time .m-tent{color:rgba(255,255,255,.88)}
+/* champions: deep */
+#m-seasons{background:radial-gradient(85% 30% at 92% -4%,rgba(195,15,254,.3),transparent 60%),linear-gradient(180deg,#130227 0%,#240845 72%,#2A0750 100%);color:#fff;padding-bottom:56px}
+/* brands: bright, white tiles pop */
+#m-brands{background:radial-gradient(85% 26% at 94% -4%,rgba(246,239,255,.38),transparent 58%),linear-gradient(165deg,#6908A9 0%,#AA0BE2 56%,#C30FFE 112%);color:#fff}
+#m-brands .m-kick{color:#fff}
+#m-brands .m-kick::before{background:#fff}
+#m-brands .m-kick .m-kno{color:rgba(255,255,255,.78)}
+#m-brands .m-h2{color:#fff}
+#m-brands .m-h2 .m-hl{color:#2A0750}
+#m-brands .m-lede{color:rgba(255,255,255,.92)}
+}
+
 </style>
 </head>
 <body>
@@ -4134,6 +4200,10 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <p class="m-cardDesc">Solve a real business case, build your strategy, and present your answer to the judges.</p>
     <div class="m-meta">
       <div class="m-prize"><b>৳2,00,000</b><span>Champion prize</span></div>
+      <div class="m-ladder" aria-label="Other BizMetrics prizes: 2nd prize 1,20,000 taka, 3rd prize 80,000 taka">
+        <p class="m-ladderRow"><span class="m-ladderLbl">2nd prize</span><span class="m-ladderBar" aria-hidden="true"><i style="--w:60%"></i></span><b>৳1,20,000</b></p>
+        <p class="m-ladderRow"><span class="m-ladderLbl">3rd prize</span><span class="m-ladderBar" aria-hidden="true"><i style="--w:40%"></i></span><b>৳80,000</b></p>
+      </div>
       <div><b>Teams of 2–4</b><span>Who can enter</span></div>
       <div><b>৳680</b><span>Registration fee</span></div>
     </div>
@@ -4153,6 +4223,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <p class="m-cardDesc">Make an advertisement that solves a case and share it on social media.</p>
     <div class="m-meta">
       <div class="m-prize"><b>৳60,000</b><span>Champion prize</span></div>
+      <div class="m-ladder" aria-label="Other AdMetrics prizes: 2nd prize 40,000 taka, 3rd prize 25,000 taka, other benefits 25,000 taka">
+        <p class="m-ladderRow"><span class="m-ladderLbl">2nd prize</span><span class="m-ladderBar" aria-hidden="true"><i style="--w:67%"></i></span><b>৳40,000</b></p>
+        <p class="m-ladderRow"><span class="m-ladderLbl">3rd prize</span><span class="m-ladderBar" aria-hidden="true"><i style="--w:42%"></i></span><b>৳25,000</b></p>
+        <p class="m-ladderRow m-ladderBen"><span class="m-ladderLbl">Other benefits</span><span class="m-ladderBar" aria-hidden="true"><i style="--w:42%"></i></span><b>৳25,000</b></p>
+      </div>
       <div><b>Teams of 2–4</b><span>Who can enter</span></div>
       <div><b>৳580</b><span>Registration fee</span></div>
     </div>
@@ -4172,6 +4247,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <p class="m-cardDesc">Pitch alone, from a video to a corporate debate.</p>
     <div class="m-meta">
       <div class="m-prize"><b>৳30,000</b><span>Champion prize</span></div>
+      <div class="m-ladder" aria-label="Other PitchMetrics prizes: 2nd prize 20,000 taka, 3rd prize 10,000 taka, other benefits 15,000 taka">
+        <p class="m-ladderRow"><span class="m-ladderLbl">2nd prize</span><span class="m-ladderBar" aria-hidden="true"><i style="--w:67%"></i></span><b>৳20,000</b></p>
+        <p class="m-ladderRow"><span class="m-ladderLbl">3rd prize</span><span class="m-ladderBar" aria-hidden="true"><i style="--w:33%"></i></span><b>৳10,000</b></p>
+        <p class="m-ladderRow m-ladderBen"><span class="m-ladderLbl">Other benefits</span><span class="m-ladderBar" aria-hidden="true"><i style="--w:50%"></i></span><b>৳15,000</b></p>
+      </div>
       <div><b>Individuals</b><span>Who can enter</span></div>
       <div><b>৳480</b><span>Registration fee</span></div>
     </div>
