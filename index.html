@@ -99,9 +99,15 @@ setTimeout(load,20000);
     if(touched) return;
     if(!wanted||wanted==='top'){ go(0); return; }
     var el=document.getElementById(wanted);
+    /* phones render the recreated mobile edition: deep links land
+       on its matching section (m-comp, m-card0, ...) under its bar */
+    if(innerWidth<900){
+      var mel=document.getElementById('m-'+wanted);
+      if(mel)el=mel;
+    }
     if(!el||el.hidden||!el.getClientRects().length){ go(0); return; }
     var nav=document.getElementById('nav');
-    var clear=nav?Math.round(nav.getBoundingClientRect().bottom)+18:92;
+    var clear=innerWidth<900?70:(nav?Math.round(nav.getBoundingClientRect().bottom)+18:92);
     go(Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-clear)));
   }
   if(!wanted) go(0);
@@ -3361,9 +3367,690 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
   .tl li.lit .tlCard{transform:none}
 }
 @media print{.mGhost{display:none!important}}
+
+/* ============================================================
+   MOBILE RECREATE (<=899px) — a separate, phone-first edition of
+   the whole site: editorial poster type, numbered index rows and
+   data-grid hairlines in the Season 4 palette. Desktop (>=900px)
+   never renders any of this; #mRoot stays display:none there and
+   the desktop script is skipped on phones (see its first lines).
+   Motion is transform/opacity only, a handful of loops total:
+   marquee, hero rise, reveal-on-scroll, countdown, bottom bar.
+   ============================================================ */
+#mRoot{display:none}
+@media(max-width:899px){
+body>*:not(#mRoot){display:none!important}
+#mRoot{display:block;background:#130227;color:#F6EFFF;font-family:Poppins,'Noto Sans Bengali',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+#mRoot *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#mRoot img{max-width:100%;height:auto}
+#mRoot a{color:inherit}
+#mRoot button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#mRoot :focus-visible{outline:2px solid #C30FFE;outline-offset:2px;border-radius:6px}
+.m-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.m-wrap{padding:0 20px}
+.m-sec{padding:64px 0 8px;scroll-margin-top:64px}
+.m-kick{display:flex;align-items:center;gap:10px;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#E3CFFF}
+.m-kick::before{content:"";width:26px;height:2px;background:#C30FFE;flex:none}
+.m-kick .m-kno{margin-left:auto;color:rgba(227,207,255,.55);letter-spacing:.14em}
+.m-h2{font-family:Montserrat,Poppins,sans-serif;font-weight:600;font-size:clamp(2rem,10.5vw,2.9rem);line-height:1.02;letter-spacing:-.01em;margin:14px 0 12px;text-transform:uppercase}
+.m-h2 .m-hl{color:#C30FFE}
+.m-h2 .m-out{color:transparent;-webkit-text-stroke:1.5px #E3CFFF}
+.m-lede{color:rgba(243,232,255,.8);font-size:.95rem;line-height:1.65;font-weight:300}
+.m-lede b{font-weight:600;color:#fff}
+/* reveal */
+.m-rv.m-in{animation:mReveal .6s cubic-bezier(.22,.8,.3,1) both}
+@keyframes mReveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.m-rv.m-in{animation:none}}
+/* ---- top bar ---- */
+.m-top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:8px;padding:10px 12px;margin:0;max-width:none;min-height:0;border:0;border-radius:0;background:rgba(19,2,39,.94);border-bottom:1px solid rgba(227,207,255,.16)}
+.m-top::before{content:none}
+.m-brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
+.m-brand img{width:34px;height:34px;flex:none}
+.m-brand span{font-family:Montserrat,sans-serif;font-weight:600;font-size:.62rem;letter-spacing:.1em;line-height:1.3;white-space:nowrap}
+.m-brand small{display:block;font-size:.58rem;letter-spacing:.3em;color:#E3CFFF;font-weight:500}
+.m-topBtns{margin-left:auto;display:flex;gap:8px;flex:none}
+.m-menuBtn{min-height:42px;min-width:46px;padding:0 12px;justify-content:center;border:1px solid rgba(227,207,255,.4);border-radius:999px;font-size:.8rem;font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.m-menuBtn i{display:block;width:14px;height:2px;background:#fff;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
+.m-regPill{min-height:40px;padding:0 16px;border-radius:999px;background:linear-gradient(120deg,#6908A9,#C30FFE);color:#fff;font-weight:600;font-size:.82rem;display:inline-flex;align-items:center;text-decoration:none;box-shadow:0 4px 18px rgba(195,15,254,.45)}
+.m-regPill:active,.m-menuBtn:active{transform:scale(.96)}
+/* menu sheet */
+.m-sheet{position:fixed;inset:0;z-index:70;background:rgba(10,1,24,.72);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.m-sheet.m-open{opacity:1;pointer-events:auto}
+.m-sheetCard{position:absolute;left:0;right:0;top:0;background:#1D0440;border-bottom:2px solid #C30FFE;border-radius:0 0 22px 22px;padding:18px 20px 22px;transform:translateY(-14px);transition:transform .3s cubic-bezier(.22,.8,.3,1);max-height:92dvh;overflow:auto}
+.m-sheet.m-open .m-sheetCard{transform:none}
+.m-sheetHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.m-sheetHead b{font-family:Montserrat,sans-serif;letter-spacing:.18em;font-size:.72rem;text-transform:uppercase;color:#E3CFFF}
+.m-x{width:40px;height:40px;border:1px solid rgba(227,207,255,.4);border-radius:50%;font-size:1.05rem;line-height:1}
+.m-sheet a.m-navRow{display:flex;align-items:baseline;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(227,207,255,.14);text-decoration:none;font-family:Montserrat,sans-serif;font-weight:600;font-size:1.25rem;text-transform:uppercase}
+.m-sheet a.m-navRow small{font-family:Poppins,sans-serif;font-weight:400;font-size:.72rem;color:#E3CFFF;letter-spacing:.12em}
+.m-sheet a.m-navRow .m-arr{margin-left:auto;color:#C30FFE;font-size:1rem}
+.m-sheetGroup{margin:16px 0 2px;font-size:.66rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(227,207,255,.6)}
+.m-sheetSegs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.m-sheetSegs a{padding:9px 14px;border:1px solid rgba(227,207,255,.35);border-radius:999px;text-decoration:none;font-size:.85rem;font-weight:500}
+/* ---- hero ---- */
+.m-hero{position:relative;padding:104px 20px 34px;overflow:hidden;background:radial-gradient(120% 60% at 85% -5%,rgba(195,15,254,.34),transparent 60%),radial-gradient(90% 55% at -10% 30%,rgba(105,8,169,.5),transparent 62%),#130227}
+.m-heroGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(227,207,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(227,207,255,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);pointer-events:none}
+.m-hero>*{position:relative}
+.m-eyebrow{display:flex;align-items:center;gap:9px;font-size:.6rem;font-weight:600;letter-spacing:.15em;white-space:nowrap;text-transform:uppercase;color:#E3CFFF}
+.m-eyebrow i{width:8px;height:8px;border-radius:50%;background:#C30FFE;flex:none;animation:mPulse 2.2s ease-in-out infinite}
+@keyframes mPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.m-logo{margin:22px auto 6px;width:min(88vw,430px);height:auto;display:block;animation:mRise .8s cubic-bezier(.22,.8,.3,1) both}
+@keyframes mRise{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.m-heroWords{font-family:Montserrat,sans-serif;font-weight:600;text-transform:uppercase;line-height:.94;letter-spacing:-.015em;font-size:clamp(2.9rem,15.5vw,4.6rem);margin-top:14px}
+.m-heroWords span{display:block;animation:mRise .8s cubic-bezier(.22,.8,.3,1) both}
+.m-heroWords .w2,.m-heroWords .w2b{color:transparent;-webkit-text-stroke:2px #F6EFFF;animation-delay:.1s}
+.m-heroWords .w2b{animation-delay:.16s}
+.m-heroWords .w3{color:#C30FFE;animation-delay:.24s;font-size:.72em;margin-top:.12em}
+.m-heroSub{margin-top:16px;color:rgba(243,232,255,.85);font-size:1rem;line-height:1.6;font-weight:300;max-width:34ch}
+.m-heroSub b{color:#fff;font-weight:600}
+.m-poolRow{display:flex;align-items:flex-end;gap:14px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(227,207,255,.22)}
+.m-poolAmt{font-family:Montserrat,sans-serif;font-weight:600;font-size:clamp(2.1rem,11vw,3.2rem);line-height:1;color:#fff;white-space:nowrap}
+.m-poolLbl{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#E3CFFF;line-height:1.5;padding-bottom:4px}
+/* countdown */
+.m-count{margin-top:20px;border:1px solid rgba(227,207,255,.3);border-radius:16px;padding:14px 16px;background:rgba(42,7,80,.55)}
+.m-countHead{display:flex;justify-content:space-between;align-items:baseline;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E3CFFF}
+.m-countHead b{color:#fff;letter-spacing:.1em}
+.m-countGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+.m-countGrid div{background:rgba(19,2,39,.65);border:1px solid rgba(227,207,255,.16);border-radius:12px;padding:10px 0 8px}
+.m-countGrid b{display:block;font-family:Montserrat,sans-serif;font-weight:600;font-size:1.55rem;line-height:1;font-variant-numeric:tabular-nums}
+.m-countGrid span{display:block;margin-top:5px;font-size:.58rem;letter-spacing:.26em;color:rgba(227,207,255,.75);text-transform:uppercase}
+.m-heroCtas{display:flex;gap:10px;margin-top:20px}
+.m-btn{flex:1;min-height:54px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s ease}
+.m-btn:active{transform:scale(.97)}
+.m-btnGo{background:linear-gradient(120deg,#6908A9,#AA0BE2 55%,#C30FFE);color:#fff;box-shadow:0 8px 26px rgba(170,11,226,.5)}
+.m-btnGhost{border:1px solid rgba(227,207,255,.45);color:#F6EFFF}
+.m-btn[disabled],.m-btn.m-off{opacity:.45;pointer-events:none;box-shadow:none}
+.m-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-top:1px solid rgba(227,207,255,.22);border-left:1px solid rgba(227,207,255,.22)}
+.m-stats div{padding:14px 14px 12px;border-right:1px solid rgba(227,207,255,.22);border-bottom:1px solid rgba(227,207,255,.22)}
+.m-stats b{display:block;font-family:Montserrat,sans-serif;font-weight:600;font-size:1.06rem}
+.m-stats span{display:block;margin-top:3px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(227,207,255,.75)}
+/* marquee */
+.m-ticker{overflow:hidden;border-top:1px solid rgba(227,207,255,.22);border-bottom:1px solid rgba(227,207,255,.22);background:#1D0440;padding:11px 0}
+.m-track{display:flex;width:max-content;animation:mTick 26s linear infinite}
+.m-track span{white-space:nowrap;font-family:Montserrat,sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;padding:0 18px;color:#E3CFFF}
+.m-track span::after{content:"◆";color:#C30FFE;margin-left:36px;font-size:.6rem;vertical-align:2px}
+@keyframes mTick{to{transform:translateX(-50%)}}
+.m-ticker.m-paused .m-track{animation-play-state:paused}
+/* ---- competitions ---- */
+.m-groupHead{display:flex;align-items:center;gap:12px;margin:34px 0 16px}
+.m-groupHead h3{font-family:Montserrat,sans-serif;font-weight:600;font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.m-groupHead i{flex:1;height:1px;background:rgba(227,207,255,.28)}
+.m-groupHead small{font-size:.66rem;letter-spacing:.2em;color:rgba(227,207,255,.6);text-transform:uppercase;white-space:nowrap}
+.m-card{position:relative;border:1px solid rgba(227,207,255,.24);border-radius:20px;padding:20px 18px 18px;margin-bottom:16px;background:linear-gradient(165deg,rgba(105,8,169,.34),rgba(19,2,39,.2) 55%);overflow:hidden;scroll-margin-top:76px}
+.m-card::before{content:attr(data-no);position:absolute;top:-14px;right:6px;font-family:Montserrat,sans-serif;font-weight:600;font-size:5.2rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(227,207,255,.22);pointer-events:none}
+.m-cardTag{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#fff;background:rgba(170,11,226,.85);border-radius:999px;padding:5px 11px}
+.m-segLogo{display:block;width:min(72vw,300px);height:auto;margin:16px 0 4px}
+.m-cardDesc{color:rgba(243,232,255,.85);font-size:.94rem;line-height:1.6;font-weight:300;margin-top:8px}
+.m-meta{display:grid;grid-template-columns:1.3fr 1.05fr .8fr;gap:0;margin-top:16px;border-top:1px solid rgba(227,207,255,.22);border-left:1px solid rgba(227,207,255,.22)}
+.m-meta div{padding:11px 10px 9px;border-right:1px solid rgba(227,207,255,.22);border-bottom:1px solid rgba(227,207,255,.22);min-width:0}
+.m-meta b{display:block;font-family:Montserrat,sans-serif;font-weight:600;font-size:.8rem;white-space:nowrap}
+.m-meta .m-prize b{color:#E9B8FF;font-size:1rem}
+.m-meta span{display:block;margin-top:3px;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(227,207,255,.7);line-height:1.45}
+.m-rounds{margin-top:14px;border:1px solid rgba(227,207,255,.2);border-radius:14px}
+.m-rounds summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;font-weight:500;font-size:.9rem;cursor:pointer}
+.m-rounds summary::-webkit-details-marker{display:none}
+.m-rounds summary .m-chev{color:#C30FFE;transition:transform .3s ease;font-size:.8rem}
+.m-rounds[open] summary .m-chev{transform:rotate(180deg)}
+.m-rounds ol{list-style:none;padding:2px 16px 14px;counter-reset:mrd}
+.m-rounds li{display:flex;gap:12px;padding:10px 0;border-top:1px dashed rgba(227,207,255,.2);font-size:.9rem;line-height:1.5;color:rgba(243,232,255,.9)}
+.m-rounds li::before{counter-increment:mrd;content:"0" counter(mrd);font-family:Montserrat,sans-serif;font-weight:600;color:#C30FFE;font-size:.8rem;padding-top:2px}
+.m-cardActs{display:flex;gap:10px;margin-top:14px}
+.m-cardActs .m-btn{min-height:50px;font-size:.9rem}
+.m-ruleBtn{flex:.85;border:1px solid rgba(227,207,255,.45);color:#F6EFFF}
+.m-cardActs .m-btnGo{flex:1.15}
+/* ---- timeline ---- */
+.m-tl{list-style:none;margin-top:30px;position:relative;padding-left:26px}
+.m-tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:rgba(227,207,255,.18)}
+.m-tlFill{position:absolute;left:7px;top:8px;width:2px;height:calc(100% - 16px);background:linear-gradient(180deg,#AA0BE2,#C30FFE);transform-origin:top;transform:scaleY(0);transition:transform 1.4s cubic-bezier(.22,.8,.3,1)}
+.m-tl.m-in .m-tlFill{transform:scaleY(1)}
+.m-tl li{position:relative;padding:0 0 26px}
+.m-tl li:last-child{padding-bottom:4px}
+.m-tl li::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:#130227;border:3px solid #AA0BE2}
+.m-tl li.m-finale::before{background:#C30FFE;border-color:#E9B8FF;box-shadow:0 0 0 5px rgba(195,15,254,.25)}
+.m-tlDate{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#E9B8FF}
+.m-tlName{font-family:Montserrat,sans-serif;font-weight:600;font-size:1.45rem;text-transform:uppercase;line-height:1.15;margin-top:4px}
+.m-tl li.m-finale .m-tlName{color:#C30FFE}
+.m-tent{margin-top:14px;font-size:.8rem;color:rgba(243,232,255,.65)}
+/* ---- champions ---- */
+.m-champ{margin:0 0 16px;border-radius:20px;overflow:hidden;border:1px solid rgba(227,207,255,.24);position:relative;background:#1D0440}
+.m-champ button{display:block;width:100%;padding:0;text-align:left}
+.m-champ img{display:block;width:100%;height:auto}
+.m-champTag{position:absolute;left:12px;bottom:12px;background:rgba(19,2,39,.85);border:1px solid rgba(227,207,255,.35);border-radius:999px;padding:7px 14px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.m-champTag b{color:#E9B8FF}
+.m-champGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m-champGrid .m-champ{margin:0}
+.m-champGrid .m-champTag{left:8px;bottom:8px;padding:5px 10px;font-size:.6rem}
+.m-tapHint{font-size:.78rem;color:rgba(243,232,255,.65);margin-top:12px}
+/* ---- brands ---- */
+.m-brandGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.m-brandTile{background:#F6EFFF;border-radius:14px;min-height:74px;display:flex;align-items:center;justify-content:center;padding:12px 10px;margin:0}
+.m-brandTile img{max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain}
+.m-brandTile.m-wide{grid-column:span 2}
+/* ---- register ---- */
+.m-regSec{background:linear-gradient(180deg,#130227,#2A0750 30%,#2A0750 78%,#130227);margin-top:56px;padding-bottom:56px}
+.m-steps{list-style:none;margin-top:26px;counter-reset:mst}
+.m-steps li{display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(227,207,255,.2);font-size:.93rem;line-height:1.65;color:rgba(243,232,255,.88);font-weight:300}
+.m-steps li::before{counter-increment:mst;content:counter(mst);flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid #C30FFE;color:#E9B8FF;font-family:Montserrat,sans-serif;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.m-steps b{color:#fff;font-weight:600}
+.m-note{margin-top:16px;border:1px solid rgba(227,207,255,.3);border-radius:14px;padding:13px 16px;font-size:.88rem;line-height:1.55;background:rgba(19,2,39,.45)}
+.m-formCard{background:#fff;color:#1D0440;border-radius:22px;padding:22px 18px 20px;margin-top:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.m-formCard h3{font-family:Montserrat,sans-serif;font-weight:600;font-size:1.3rem;text-transform:uppercase;line-height:1.15}
+.m-formHint{margin-top:8px;font-size:.88rem;line-height:1.6;color:#4A2A6E}
+.m-groupNote{margin-top:12px;background:#F3E8FF;border:1px solid #D9B8FF;color:#4A0E7A;border-radius:12px;padding:10px 13px;font-size:.84rem;line-height:1.5}
+.m-ckGroup{margin-top:20px}
+.m-ckGroup h4{font-size:.66rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#6908A9;display:flex;align-items:center;gap:10px}
+.m-ckGroup h4::after{content:"";flex:1;height:1px;background:#E3CFFF}
+.m-ck{position:relative;display:flex;align-items:center;gap:13px;border:1.5px solid #E3CFFF;border-radius:16px;padding:14px 15px;margin-top:10px;cursor:pointer;transition:border-color .2s ease,background .2s ease;min-height:64px}
+.m-ck input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.m-ckBox{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #C9A6F5;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:700;transition:background .2s ease,border-color .2s ease}
+.m-ck input:checked~.m-ckBox{background:#AA0BE2;border-color:#AA0BE2}
+.m-ck input:checked~.m-ckBox::after{content:"✓"}
+.m-ck:has(input:checked){border-color:#AA0BE2;background:#FAF4FF}
+.m-ck input:focus-visible~.m-ckBox{outline:2px solid #AA0BE2;outline-offset:2px}
+.m-ckTxt{flex:1;min-width:0}
+.m-ckName{display:block;font-weight:600;font-size:.98rem}
+.m-ckTxt small{display:block;color:#6B4A96;font-size:.78rem;margin-top:2px;line-height:1.45}
+.m-ckFee{font-family:Montserrat,sans-serif;font-weight:600;font-size:1.02rem;white-space:nowrap}
+.m-ckFee s{color:#9B7FC4;font-weight:400;font-size:.85rem}
+.m-ck.m-closed{opacity:.45;pointer-events:none}
+.m-ca{position:relative;display:flex;gap:13px;align-items:flex-start;border:1.5px dashed #C9A6F5;border-radius:16px;padding:15px;margin-top:20px;cursor:pointer}
+.m-ca input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.m-ca .m-ckBox{border-radius:8px;margin-top:1px}
+.m-ca input:checked~.m-ckBox{background:#AA0BE2;border-color:#AA0BE2}
+.m-ca input:checked~.m-ckBox::after{content:"✓"}
+.m-ca:has(input:checked){border-style:solid;border-color:#AA0BE2;background:#FAF4FF}
+.m-caName{font-weight:600;font-size:.95rem;display:block}
+.m-ca small{display:block;color:#6B4A96;font-size:.8rem;line-height:1.55;margin-top:3px}
+.m-caWarn{margin-top:12px;font-size:.8rem;line-height:1.6;color:#6B4A96}
+.m-caWarn b{color:#4A0E7A}
+.m-total{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:20px;padding-top:16px;border-top:2px solid #1D0440}
+.m-totalLbl{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#6908A9}
+.m-totalSum{display:block;margin-top:4px;font-size:.85rem;color:#4A2A6E;line-height:1.45}
+.m-break{display:block;margin-top:8px;font-size:.82rem;color:#6B4A96}
+.m-break span{display:flex;justify-content:space-between;gap:18px;padding:2px 0}
+.m-break .m-disc{color:#AA0BE2;font-weight:600}
+.m-totalAmt{font-family:Montserrat,sans-serif;font-weight:600;font-size:2rem;line-height:1;white-space:nowrap}
+.m-err{color:#B3261E;font-size:.86rem;font-weight:500;margin-top:10px;min-height:1.2em}
+.m-shake{animation:mShake .4s ease}
+@keyframes mShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.m-regGo{width:100%;margin-top:14px;min-height:56px;font-size:1rem}
+.m-regNext{margin-top:12px;font-size:.84rem;line-height:1.6;color:#6B4A96;text-align:center}
+.m-regNext b{color:#4A0E7A}
+.m-panel{margin-top:18px;border:1.5px solid #AA0BE2;border-radius:16px;padding:16px;background:#FAF4FF}
+.m-panel h4{font-family:Montserrat,sans-serif;font-weight:600;text-transform:uppercase;font-size:1rem}
+.m-panel p{font-size:.86rem;line-height:1.6;color:#4A2A6E;margin-top:6px}
+.m-fpRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px dashed #D9B8FF;margin-top:12px}
+.m-fpRow b{font-size:.95rem}
+.m-fpRow small{display:block;color:#6B4A96;font-size:.8rem;margin-top:2px}
+.m-fpBtn{flex:none;min-height:46px;padding:0 18px;border-radius:999px;background:linear-gradient(120deg,#6908A9,#C30FFE);color:#fff;font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;text-decoration:none}
+.m-info{margin-top:34px}
+.m-info h3{font-family:Montserrat,sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.m-info p{color:rgba(243,232,255,.85);font-size:.92rem;line-height:1.65;font-weight:300}
+.m-info p b{color:#fff;font-weight:600}
+.m-feeRows{margin-top:6px}
+.m-feeRow{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(227,207,255,.18);font-size:.95rem}
+.m-feeRow b{font-family:Montserrat,sans-serif;font-weight:600}
+.m-feeGroup{margin-top:18px;font-size:.66rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E9B8FF}
+/* ---- faq ---- */
+.m-faq details{border-bottom:1px solid rgba(227,207,255,.2)}
+.m-faq summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:60px;padding:14px 2px;font-weight:500;font-size:.98rem;cursor:pointer;line-height:1.45}
+.m-faq summary::-webkit-details-marker{display:none}
+.m-faq summary .m-plus{margin-left:auto;flex:none;width:30px;height:30px;border:1px solid rgba(227,207,255,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#E9B8FF;transition:transform .3s ease;font-size:1rem}
+.m-faq details[open] summary .m-plus{transform:rotate(45deg);background:#AA0BE2;border-color:#AA0BE2;color:#fff}
+.m-faq details p{padding:0 2px 18px;color:rgba(243,232,255,.82);font-size:.92rem;line-height:1.7;font-weight:300}
+/* ---- footer ---- */
+.m-foot{margin-top:64px;border-top:1px solid rgba(227,207,255,.22);padding:40px 20px calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0D0120}
+.m-footLogo{width:min(76vw,340px);height:auto;display:block;margin:0 auto 30px}
+.m-foot h4{font-size:.66rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#E9B8FF;margin:26px 0 10px}
+.m-foot p{color:rgba(243,232,255,.8);font-size:.92rem;line-height:1.65;font-weight:300}
+.m-mail{display:inline-block;font-weight:600;color:#fff;text-decoration:none;border-bottom:2px solid #C30FFE;padding-bottom:2px;font-size:.98rem;word-break:break-all}
+.m-pres{margin-top:18px}
+.m-pres b{font-family:Montserrat,sans-serif;font-size:1.05rem;display:block}
+.m-pres span{color:#E3CFFF;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.m-pres a{display:block;margin-top:6px;color:#F6EFFF;text-decoration:none;font-size:.92rem}
+.m-dept{display:flex;gap:14px;align-items:center}
+.m-dept img{width:56px;height:56px;flex:none}
+.m-footLinks{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.m-footLinks a{padding:10px 0;text-decoration:none;font-weight:500;border-bottom:1px solid rgba(227,207,255,.14)}
+.m-footBase{margin-top:34px;padding-top:18px;border-top:1px solid rgba(227,207,255,.18);font-size:.78rem;color:rgba(243,232,255,.6);line-height:1.7}
+/* ---- bottom bar ---- */
+.m-bottom{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;display:flex;align-items:center;gap:12px;background:rgba(29,4,64,.96);border:1px solid rgba(227,207,255,.35);border-radius:18px;padding:10px 10px 10px 16px;transform:translateY(140%);transition:transform .4s cubic-bezier(.22,.8,.3,1);box-shadow:0 16px 44px rgba(0,0,0,.55)}
+.m-bottom.m-show{transform:none}
+.m-bottomTxt{min-width:0;flex:1}
+.m-bottomTxt b{display:block;font-family:Montserrat,sans-serif;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bottomTxt span{display:block;font-size:.72rem;color:#E3CFFF;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bottom .m-btn{flex:none;padding:0 22px;min-height:48px}
+/* ---- overlays: rulebook + lightbox ---- */
+.m-view{position:fixed;inset:0;z-index:80;background:#0D0120;display:flex;flex-direction:column}
+.m-view[hidden]{display:none}
+.m-viewTop{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(227,207,255,.22);background:#130227}
+.m-viewHead{flex:1;min-width:0}
+.m-viewHead small{display:block;font-size:.6rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#E9B8FF}
+.m-viewHead b{display:block;font-family:Montserrat,sans-serif;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-viewCount{font-size:.78rem;color:#E3CFFF;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-viewBtn{flex:none;min-height:42px;padding:0 13px;border:1px solid rgba(227,207,255,.4);border-radius:999px;font-size:.8rem;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;color:#F6EFFF}
+.m-viewBtn.m-icon{width:42px;padding:0;justify-content:center;font-size:1rem}
+.m-rbScroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 12px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.m-rbPages{width:100%;margin:0 auto;transition:width .25s ease}
+.m-rbScroll.m-zoomed .m-rbPages{width:175%}
+.m-rbPage{position:relative;margin-bottom:14px;background:#fff;border-radius:6px;overflow:hidden}
+.m-rbPage img{display:block;width:100%;height:auto;aspect-ratio:1241/1754}
+.m-rbHot{position:absolute;display:block}
+.m-rbEnd{text-align:center;color:rgba(243,232,255,.65);font-size:.82rem;padding:6px 0 10px}
+.m-lbFig{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0}
+.m-lbFig img{max-width:100%;max-height:100%;border-radius:14px;object-fit:contain}
+.m-lbNav{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.m-lbNav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(227,207,255,.45);font-size:1.2rem}
+.m-lbDots{display:flex;gap:7px}
+.m-lbDots i{width:8px;height:8px;border-radius:50%;background:rgba(227,207,255,.35)}
+.m-lbDots i.m-on{background:#C30FFE}
+html.m-lock{overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+.m-track{animation:none}.m-logo,.m-heroWords span{animation:none}.m-eyebrow i{animation:none}
+.m-sheet,.m-sheetCard,.m-bottom,.m-tlFill,.m-rounds summary .m-chev,.m-faq summary .m-plus{transition:none}
+.m-shake{animation:none}
+}
+}
+
 </style>
 </head>
 <body>
+<div id="mRoot">
+<nav class="m-top" aria-label="Main">
+  <a class="m-brand" href="#m-top" aria-label="Beyond the Metrics, back to top"><img src="assets/icon.webp" alt="" width="128" height="127" decoding="async"><span>BEYOND THE METRICS<small>SEASON 4 · 2027</small></span></a>
+  <div class="m-topBtns">
+    <button type="button" class="m-menuBtn" id="mMenuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="mSheet"><i aria-hidden="true"></i></button>
+    <a class="m-regPill" href="#m-register" data-m-reg>Register</a>
+  </div>
+</nav>
+
+<div class="m-sheet" id="mSheet" aria-hidden="true">
+  <div class="m-sheetCard" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="m-sheetHead"><b>Beyond the Metrics · Season 4</b><button type="button" class="m-x" id="mSheetClose" aria-label="Close menu">✕</button></div>
+    <a class="m-navRow" href="#m-comp"><small>01</small>Competitions<span class="m-arr">→</span></a>
+    <a class="m-navRow" href="#m-time"><small>02</small>Timeline<span class="m-arr">→</span></a>
+    <a class="m-navRow" href="#m-seasons"><small>03</small>Season 3<span class="m-arr">→</span></a>
+    <a class="m-navRow" href="#m-register"><small>04</small>Register<span class="m-arr">→</span></a>
+    <a class="m-navRow" href="#m-faq"><small>05</small>Questions<span class="m-arr">→</span></a>
+    <p class="m-sheetGroup">University Based</p>
+    <div class="m-sheetSegs"><a href="#m-card0">BizMetrics</a><a href="#m-card1">AdMetrics</a><a href="#m-card2">PitchMetrics</a></div>
+    <p class="m-sheetGroup">School/College Based</p>
+    <div class="m-sheetSegs"><a href="#m-card3">QuizMetrics</a><a href="#m-card4">PosterMetrics</a></div>
+  </div>
+</div>
+
+<header class="m-hero" id="m-top">
+  <div class="m-heroGrid" aria-hidden="true"></div>
+  <p class="m-eyebrow"><i aria-hidden="true"></i>Season 4 · Islamic University of Technology</p>
+  <h1 class="m-sr">Beyond the Metrics 2027, Season 4</h1>
+  <img class="m-logo" src="assets/logo-720.webp" srcset="assets/logo-720.webp 720w, assets/logo.webp 1450w" sizes="88vw" alt="Beyond the Metrics 2027, Season 4" width="1450" height="500" fetchpriority="high" decoding="async">
+  <p class="m-heroWords" aria-hidden="true"><span class="w1">Five</span><span class="w2">Competi-</span><span class="w2b">tions.</span><span class="w3">One finale.</span></p>
+  <p class="m-heroSub">Five competitions. One grand finale at <b>IUT on 22 January 2027</b>. Registration is open until <b>31 December 2026</b>.</p>
+  <div class="m-poolRow">
+    <p class="m-poolAmt" id="mPool">৳6,60,000</p>
+    <p class="m-poolLbl">Total<br>prize pool</p>
+  </div>
+  <div class="m-count" id="mCount">
+    <p class="m-countHead"><span id="mCountLbl">Registration closes in</span><b id="mCountDate">31 DEC 2026</b></p>
+    <div class="m-countGrid" aria-hidden="true">
+      <div><b id="mCd">—</b><span>Days</span></div>
+      <div><b id="mCh">—</b><span>Hrs</span></div>
+      <div><b id="mCm">—</b><span>Min</span></div>
+      <div><b id="mCs">—</b><span>Sec</span></div>
+    </div>
+    <p class="m-sr" id="mCountSr" role="timer"></p>
+  </div>
+  <div class="m-heroCtas">
+    <a class="m-btn m-btnGo" href="#m-register" data-m-reg id="mHeroReg">Register →</a>
+    <a class="m-btn m-btnGhost" href="#m-comp">Competitions</a>
+  </div>
+  <div class="m-stats">
+    <div><b>5</b><span>Competitions</span></div>
+    <div><b>৳6,60,000</b><span>Prize pool</span></div>
+    <div><b>22 Jan 2027</b><span>Grand finale at IUT</span></div>
+    <div><b id="mStatReg">31 Dec 2026</b><span id="mStatRegLbl">Registration closes</span></div>
+  </div>
+</header>
+
+<div class="m-ticker" id="mTicker" aria-hidden="true"><div class="m-track" id="mTrack"></div></div>
+
+<main>
+<section class="m-sec" id="m-comp"><div class="m-wrap">
+  <p class="m-kick m-rv">The competitions<span class="m-kno">01 / 05</span></p>
+  <h2 class="m-h2 m-rv">৳6,60,000 <span class="m-out">in prizes</span> <span class="m-hl">five ways</span> to win</h2>
+  <p class="m-lede m-rv">Total prize pool. <b>BizMetrics, AdMetrics and PitchMetrics</b> are University Based segments; <b>QuizMetrics and PosterMetrics</b> are School/College Based segments. Open a competition to see its rounds, then register for it in one tap.</p>
+
+  <div class="m-groupHead m-rv"><h3>University Based</h3><i aria-hidden="true"></i><small>03 segments</small></div>
+
+  <article class="m-card m-rv" id="m-card0" data-no="01">
+    <span class="m-cardTag">University Based</span>
+    <h3 class="m-sr">BizMetrics</h3>
+    <img class="m-segLogo" src="assets/bizmetrics-560.webp" srcset="assets/bizmetrics-560.webp 560w, assets/bizmetrics.webp 960w" sizes="72vw" alt="" width="960" height="293" loading="lazy" decoding="async">
+    <p class="m-cardDesc">Solve a real business case, build your strategy, and present your answer to the judges.</p>
+    <div class="m-meta">
+      <div class="m-prize"><b>৳2,00,000</b><span>Champion prize</span></div>
+      <div><b>Teams of 2–4</b><span>Who can enter</span></div>
+      <div><b>৳680</b><span>Registration fee</span></div>
+    </div>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+      <ol><li>Round 1: Online case</li><li>Round 2: Online presentation</li><li>Final: Presentation at IUT</li></ol>
+    </details>
+    <div class="m-cardActs">
+      <button type="button" class="m-btn m-ruleBtn" data-m-rule="0" aria-haspopup="dialog" aria-label="Read the BizMetrics rulebook">Rulebook</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="0">Register for BizMetrics →</button>
+    </div>
+  </article>
+
+  <article class="m-card m-rv" id="m-card1" data-no="02">
+    <span class="m-cardTag">University Based</span>
+    <h3 class="m-sr">AdMetrics</h3>
+    <img class="m-segLogo" src="assets/admetrics-560.webp" srcset="assets/admetrics-560.webp 560w, assets/admetrics.webp 960w" sizes="72vw" alt="" width="960" height="303" loading="lazy" decoding="async">
+    <p class="m-cardDesc">Make an advertisement that solves a case and share it on social media.</p>
+    <div class="m-meta">
+      <div class="m-prize"><b>৳60,000</b><span>Champion prize</span></div>
+      <div><b>Teams of 2–4</b><span>Who can enter</span></div>
+      <div><b>৳580</b><span>Registration fee</span></div>
+    </div>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+      <ol><li>Round 1: Online case &amp; OVC</li><li>Final: Decided by live vote</li></ol>
+    </details>
+    <div class="m-cardActs">
+      <button type="button" class="m-btn m-ruleBtn" data-m-rule="1" aria-haspopup="dialog" aria-label="Read the AdMetrics rulebook">Rulebook</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="1">Register for AdMetrics →</button>
+    </div>
+  </article>
+
+  <article class="m-card m-rv" id="m-card2" data-no="03">
+    <span class="m-cardTag">University Based</span>
+    <h3 class="m-sr">PitchMetrics</h3>
+    <img class="m-segLogo" src="assets/pitchmetrics-560.webp" srcset="assets/pitchmetrics-560.webp 560w, assets/pitchmetrics.webp 960w" sizes="72vw" alt="" width="960" height="230" loading="lazy" decoding="async">
+    <p class="m-cardDesc">Pitch alone, from a video to a corporate debate.</p>
+    <div class="m-meta">
+      <div class="m-prize"><b>৳30,000</b><span>Champion prize</span></div>
+      <div><b>Individuals</b><span>Who can enter</span></div>
+      <div><b>৳480</b><span>Registration fee</span></div>
+    </div>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+      <ol><li>Round 1: Video pitch</li><li>Round 2: Online group discussion</li><li>Final: Corporate debate</li></ol>
+    </details>
+    <div class="m-cardActs">
+      <button type="button" class="m-btn m-ruleBtn" data-m-rule="2" aria-haspopup="dialog" aria-label="Read the PitchMetrics rulebook">Rulebook</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="2">Register for PitchMetrics →</button>
+    </div>
+  </article>
+
+  <div class="m-groupHead m-rv"><h3>School/College Based</h3><i aria-hidden="true"></i><small>02 segments</small></div>
+
+  <article class="m-card m-rv" id="m-card3" data-no="04">
+    <span class="m-cardTag">School/College Based</span>
+    <h3 class="m-sr">QuizMetrics</h3>
+    <img class="m-segLogo" src="assets/quizmetrics-560.webp" srcset="assets/quizmetrics-560.webp 560w, assets/quizmetrics.webp 960w" sizes="72vw" alt="" width="960" height="212" loading="lazy" decoding="async">
+    <p class="m-cardDesc">Race to the buzzer in a team quiz.</p>
+    <div class="m-meta">
+      <div class="m-prize"><b>৳8,000</b><span>Champion prize</span></div>
+      <div><b>Teams of 3</b><span>Who can enter</span></div>
+      <div><b>৳450</b><span>Registration fee</span></div>
+    </div>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+      <ol><li>Round 1: Written Olympiad</li><li>Final: Buzzer round</li></ol>
+    </details>
+    <div class="m-cardActs">
+      <button type="button" class="m-btn m-ruleBtn" data-m-rule="3" aria-haspopup="dialog" aria-label="Read the QuizMetrics rulebook">Rulebook</button>
+      <button type="button" class="m-btn m-btnGo" data-m-pick="3">Register for QuizMetrics →</button>
+    </div>
+  </article>
+
+  <article class="m-card m-rv" id="m-card4" data-no="05">
+    <span class="m-cardTag">School/College Based</span>
+    <h3 class="m-sr">PosterMetrics</h3>
+    <img class="m-segLogo" src="assets/postermetrics-560.webp" srcset="assets/postermetrics-560.webp 560w, assets/postermetrics.webp 960w" sizes="72vw" alt="" width="960" height="230" loading="lazy" decoding="async">
+    <p class="m-cardDesc">Design a poster on a topic from a list.</p>
+    <div class="m-meta">
+      <div class="m-prize"><b>৳5,000</b><span>Champion prize</span></div>
+      <div><b>Teams of 3</b><span>Who can enter</span></div>
+      <div><b>৳310</b><span>Registration fee</span></div>
+    </div>
+    <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">▼</span></summary>
+      <ol><li>Round 1: Selection of topic from the rulebook</li><li>Final: Judged on design, creativity and presentation on campus</li></ol>
+    </details>
+    <div class="m-cardActs">
+      <button type="button" class="m-btn m-btnGo" data-m-pick="4">Register for PosterMetrics →</button>
+    </div>
+  </article>
+</div></section>
+
+<section class="m-sec" id="m-time"><div class="m-wrap">
+  <p class="m-kick m-rv">The road to the finale<span class="m-kno">02 / 05</span></p>
+  <h2 class="m-h2 m-rv">Time<span class="m-hl">line</span></h2>
+  <ol class="m-tl m-rv" id="mTl">
+    <span class="m-tlFill" aria-hidden="true"></span>
+    <li><p class="m-tlDate">17 Dec 2026</p><p class="m-tlName">Registration opens</p></li>
+    <li><p class="m-tlDate">31 Dec 2026</p><p class="m-tlName">Registration closes</p></li>
+    <li><p class="m-tlDate">1 Jan 2027 onwards</p><p class="m-tlName">First round</p></li>
+    <li><p class="m-tlDate">10 Jan 2027 onwards</p><p class="m-tlName">Second round</p></li>
+    <li class="m-finale"><p class="m-tlDate">22 Jan 2027</p><p class="m-tlName">Grand finale at IUT</p></li>
+  </ol>
+  <p class="m-tent m-rv">All dates are tentative.</p>
+</div></section>
+
+<section class="m-sec" id="m-seasons"><div class="m-wrap">
+  <p class="m-kick m-rv">Hall of champions<span class="m-kno">03 / 05</span></p>
+  <h2 class="m-h2 m-rv">Season 3 <span class="m-hl">champions</span></h2>
+  <p class="m-lede m-rv">The Season 3 champions across all five segments.</p>
+  <div style="height:22px"></div>
+  <figure class="m-champ m-rv">
+    <button type="button" data-m-champ="0" aria-label="Enlarge photo: Season 3 champions together at the grand finale">
+      <img src="assets/champions/season3-champions-group-800.webp" srcset="assets/champions/season3-champions-group-800.webp 800w, assets/champions/season3-champions-group.webp 1600w" sizes="calc(100vw - 40px)" alt="Season 3 champions together on stage at the grand finale, confetti falling" width="1600" height="1046" loading="lazy" decoding="async">
+    </button>
+    <span class="m-champTag">Season 3 · <b>Grand finale</b></span>
+  </figure>
+  <div class="m-champGrid">
+    <figure class="m-champ m-rv">
+      <button type="button" data-m-champ="1" aria-label="Enlarge photo: BizMetrics Season 3 champion">
+        <img src="assets/champions/bizmetrics-s3-champion-480.webp" srcset="assets/champions/bizmetrics-s3-champion-480.webp 480w, assets/champions/bizmetrics-s3-champion-640.webp 640w" sizes="46vw" alt="BizMetrics Season 3 champion team holding their trophy and cheque on stage" width="880" height="880" loading="lazy" decoding="async">
+      </button>
+      <span class="m-champTag">BizMetrics <b>Champion</b></span>
+    </figure>
+    <figure class="m-champ m-rv">
+      <button type="button" data-m-champ="2" aria-label="Enlarge photo: AdMetrics Season 3 champion">
+        <img src="assets/champions/admetrics-s3-champion-480.webp" sizes="46vw" alt="AdMetrics Season 3 champion team holding their trophy and cheque on stage" width="880" height="880" loading="lazy" decoding="async">
+      </button>
+      <span class="m-champTag">AdMetrics <b>Champion</b></span>
+    </figure>
+    <figure class="m-champ m-rv">
+      <button type="button" data-m-champ="3" aria-label="Enlarge photo: PitchMetrics Season 3 champion">
+        <img src="assets/champions/pitchmetrics-s3-champion-480.webp" sizes="46vw" alt="PitchMetrics Season 3 champion holding the trophy and cheque on stage" width="880" height="880" loading="lazy" decoding="async">
+      </button>
+      <span class="m-champTag">PitchMetrics <b>Champion</b></span>
+    </figure>
+    <figure class="m-champ m-rv">
+      <button type="button" data-m-champ="4" aria-label="Enlarge photo: QuizMetrics Season 3 champion">
+        <img src="assets/champions/quizmetrics-s3-champion-640.webp" sizes="46vw" alt="QuizMetrics Season 3 champion team holding their trophy and cheque on stage" width="1120" height="840" loading="lazy" decoding="async">
+      </button>
+      <span class="m-champTag">QuizMetrics <b>Champion</b></span>
+    </figure>
+  </div>
+  <div style="height:12px"></div>
+  <figure class="m-champ m-rv">
+    <button type="button" data-m-champ="5" aria-label="Enlarge photo: PosterMetrics Season 3 champion">
+      <img src="assets/champions/postermetrics-s3-champion-640.webp" srcset="assets/champions/postermetrics-s3-champion-640.webp 640w, assets/champions/postermetrics-s3-champion.webp 1120w" sizes="calc(100vw - 40px)" alt="PosterMetrics Season 3 champion team holding their trophy and cheque on stage" width="1120" height="746" loading="lazy" decoding="async">
+    </button>
+    <span class="m-champTag">PosterMetrics <b>Champion</b></span>
+  </figure>
+  <p class="m-tapHint">Tap a photo to see it full screen.</p>
+</div></section>
+
+<section class="m-sec" id="m-brands"><div class="m-wrap">
+  <p class="m-kick m-rv">Our partners<span class="m-kno">04 / 05</span></p>
+  <h2 class="m-h2 m-rv">Brands we have <span class="m-hl">worked with</span></h2>
+  <p class="m-lede m-rv">The brands that stood with Beyond the Metrics.</p>
+  <div class="m-brandGrid m-rv">
+    <figure class="m-brandTile m-wide"><img src="assets/brands/erza.webp" alt="Erza Plastic" width="288" height="154" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/logitech.webp" alt="Logitech" width="429" height="128" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/abec.webp" alt="ABEC — Australia Bangladesh Education Consultants" width="403" height="440" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/intercloud.webp" alt="Intercloud" width="391" height="560" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/all-time-bun.webp" alt="All Time Bun" width="560" height="428" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/yeamazing.webp" alt="Yeamazing" width="560" height="281" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/aci.webp" alt="ACI Foods Limited" width="426" height="211" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/detos.webp" alt="Detos" width="356" height="113" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/ama-coffee.webp" alt="AMA Coffee" width="560" height="212" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/crowne-plaza.webp" alt="Crowne Plaza by IHG" width="232" height="48" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/rustic-lounge.webp" alt="Rustic Lounge" width="240" height="231" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/fresh.webp" alt="Fresh Stationery" width="326" height="215" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/sunquick.webp" alt="Sunquick" width="560" height="271" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/marcio.webp" alt="Marico" width="540" height="466" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/sus-studio-280.webp" alt="SUS Studio" width="440" height="420" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/samakal.webp" alt="Samakal" width="540" height="78" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/somoy-news.webp" alt="Somoy News" width="560" height="362" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/tbs-business-standard.webp" alt="The Business Standard" width="748" height="267" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/tbs-graduates.webp" alt="TBS Graduates" width="524" height="129" loading="lazy" decoding="async"></figure>
+    <figure class="m-brandTile"><img src="assets/brands/velin.webp" alt="Velin" width="433" height="420" loading="lazy" decoding="async"></figure>
+  </div>
+</div></section>
+
+<section class="m-sec m-regSec" id="m-register"><div class="m-wrap">
+  <p class="m-kick m-rv">Season 4 registration<span class="m-kno">05 / 05</span></p>
+  <h2 class="m-h2 m-rv">Claim your <span class="m-hl">place.</span></h2>
+  <p class="m-lede m-rv">Registration is open and closes <b>31 December 2026</b>. Pick your competition in the box, tap Register, and complete that competition’s own registration form — your team details and payment all happen there. Entering more than one competition with different teams? No problem: each competition has its own form, so complete one form per competition.</p>
+  <p class="m-note m-rv" id="mNote" role="status">Registration is open until 31 December 2026.</p>
+
+  <ol class="m-steps m-rv">
+    <li><span><b>Choose your competition(s)</b> in the white box — from one group, University Based or School/College Based. The fee total updates as you pick.</span></li>
+    <li><span><b>Tap Register</b> — one competition takes you straight to its registration form; more than one opens a list with a form for each.</span></li>
+    <li><span><b>Complete each form</b> with your details and a separate team for each competition you enter, then pay that competition’s fee via <b>bKash or Bank</b> and enter the <b>Transaction ID</b> as reference. Using a <b>Campus Ambassador Reference</b>? Tick the box in the registration box for ৳60 off per University Based competition or ৳50 off per School/College Based competition, and enter your CA code in the form — the discount applies only with a valid code, otherwise the full fee is due.</span></li>
+  </ol>
+
+  <form class="m-formCard m-rv" id="mForm" novalidate>
+    <h3>Choose your competition</h3>
+    <p class="m-formHint">Pick one or more competitions from a single group, then tap Register — each competition has its own registration form.</p>
+    <p class="m-groupNote" id="mGroupNote" role="status" hidden></p>
+    <div id="mCk"></div>
+    <label class="m-ca" for="mCa">
+      <input type="checkbox" id="mCa" aria-label="I have a Campus Ambassador Reference, 60 taka off per University Based competition or 50 taka off per School/College Based competition">
+      <span class="m-ckBox" aria-hidden="true"></span>
+      <span><span class="m-caName">I have a Campus Ambassador Reference</span>
+      <small id="mCaRate"><b>৳60 off</b> per University Based competition · <b>৳50 off</b> per School/College Based competition. Enter your CA code in the registration form.</small></span>
+    </label>
+    <p class="m-caWarn"><b>Please note:</b> the discount applies only with a <b>valid Campus Ambassador code</b> entered in the form. Registration and payment will be verified — with an invalid code, the <b>full fee is due</b>.</p>
+    <div class="m-total" id="mTotal">
+      <div>
+        <span class="m-totalLbl" id="mTotalLbl">Registration fee total</span>
+        <span class="m-totalSum" id="mSummary">No competition selected yet</span>
+        <span class="m-break" id="mBreak" hidden>
+          <span><span>Subtotal</span><span id="mSub">৳0</span></span>
+          <span class="m-disc"><span id="mDiscLbl">CA discount</span><span id="mDisc">−৳0</span></span>
+        </span>
+      </div>
+      <b class="m-totalAmt" id="mTotalAmt">৳0</b>
+    </div>
+    <p class="m-err" id="mErr" role="alert"></p>
+    <a class="m-btn m-btnGo m-regGo" id="mRegBtn" href="#m-register" target="_blank" rel="noopener" aria-disabled="true">Register →</a>
+    <p class="m-regNext" id="mRegNext">Pick a competition above — each competition has its own registration form.</p>
+    <div class="m-panel" id="mPanel" hidden></div>
+  </form>
+
+  <div class="m-info m-rv">
+    <h3>Registration fees</h3>
+    <p class="m-feeGroup">University Based</p>
+    <div class="m-feeRows">
+      <p class="m-feeRow"><span>BizMetrics</span><b>৳680</b></p>
+      <p class="m-feeRow"><span>AdMetrics</span><b>৳580</b></p>
+      <p class="m-feeRow"><span>PitchMetrics</span><b>৳480</b></p>
+    </div>
+    <p class="m-feeGroup">School/College Based</p>
+    <div class="m-feeRows">
+      <p class="m-feeRow"><span>QuizMetrics</span><b>৳450</b></p>
+      <p class="m-feeRow"><span>PosterMetrics</span><b>৳310</b></p>
+    </div>
+    <p style="margin-top:14px">Entering more than one competition? Each one has its own registration form and fee. Using a <b>Campus Ambassador Reference</b>? Tick the box in the registration box for <b>৳60 off per University Based competition</b> or <b>৳50 off per School/College Based competition</b>, and enter your CA code in the form — the discount applies only with a valid code, otherwise the full fee is due.</p>
+  </div>
+  <div class="m-info m-rv">
+    <h3>After you register</h3>
+    <p>Submit the registration form and keep a screenshot of its confirmation screen as your proof of registration. The team then verifies your Transaction ID against the payment statement to confirm your place. See you at the grand finale at IUT on 22 January 2027.</p>
+  </div>
+  <div class="m-info m-rv">
+    <h3>Need help?</h3>
+    <p>Questions about registering? Email the team at <a class="m-mail" href="mailto:beyondthemetrics@iut-dhaka.edu">beyondthemetrics@iut-dhaka.edu</a>.</p>
+  </div>
+</div></section>
+
+<section class="m-sec" id="m-faq"><div class="m-wrap">
+  <p class="m-kick m-rv">Good to know</p>
+  <h2 class="m-h2 m-rv">Questions</h2>
+  <div class="m-faq m-rv" id="mFaq">
+    <details><summary>How do I register?<span class="m-plus" aria-hidden="true">+</span></summary><p>Choose your competition(s) in the registration box above, then tap Register. Each competition has its own registration form: one competition takes you straight to its form in a new tab, and more than one opens a list with a form for each. Add your details and team in the form, pay the registration fee via bKash or Bank, and enter the Transaction ID from your payment confirmation as reference.</p></details>
+    <details><summary>How big can a team be?<span class="m-plus" aria-hidden="true">+</span></summary><p>BizMetrics and AdMetrics both take teams of 2–4. QuizMetrics and PosterMetrics take teams of 3. PitchMetrics is for individuals.</p></details>
+    <details><summary>Can I enter more than one competition?<span class="m-plus" aria-hidden="true">+</span></summary><p>Yes, as long as they are in the same group — University Based or School/College Based. Each competition has its own registration form and its own team details, so you can enter BizMetrics with one team and AdMetrics with a completely different team. PitchMetrics is individual, so it needs no team. Complete one form for every competition you enter.</p></details>
+    <details><summary>When does registration close?<span class="m-plus" aria-hidden="true">+</span></summary><p>Registration closes on 31 December 2026. All dates are tentative.</p></details>
+    <details><summary>Where is the grand finale?<span class="m-plus" aria-hidden="true">+</span></summary><p>At IUT on 22 January 2027.</p></details>
+    <details><summary>Is there a registration fee?<span class="m-plus" aria-hidden="true">+</span></summary><p>Yes. BizMetrics is 680 Tk, AdMetrics 580 Tk, PitchMetrics 480 Tk, QuizMetrics 450 Tk, and PosterMetrics 310 Tk. Using a Campus Ambassador Reference? Tick “I have a Campus Ambassador Reference” in the registration box for 60 Tk off per University Based competition or 50 Tk off per School/College Based competition, and enter your CA code in the form — the discount applies only with a valid code; registration and payment are verified, and with an invalid code the full fee is due. Each competition has its own registration form: tap Register, open the form for each competition you enter, pay that fee via bKash or Bank, and enter the Transaction ID from your payment confirmation as reference in the form — your registration is confirmed once the team verifies that Transaction ID.</p></details>
+    <details><summary>Who can enter?<span class="m-plus" aria-hidden="true">+</span></summary><p>BizMetrics, AdMetrics and PitchMetrics are University Based segments. QuizMetrics and PosterMetrics are School/College Based segments. Pick competitions from one group in the registration box, then tap Register to open each competition’s registration form.</p></details>
+    <details><summary>How do I contact the team?<span class="m-plus" aria-hidden="true">+</span></summary><p>Email <a class="m-mail" href="mailto:beyondthemetrics@iut-dhaka.edu">beyondthemetrics@iut-dhaka.edu</a>.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="m-foot">
+  <img class="m-footLogo" src="assets/logo-720.webp" srcset="assets/logo-720.webp 720w, assets/logo.webp 1450w" sizes="76vw" alt="Beyond the Metrics 2027, Season 4" width="1450" height="500" loading="lazy" decoding="async">
+  <h4>Contact</h4>
+  <p>Questions about Season 4? Write to the team:</p>
+  <p style="margin-top:8px"><a class="m-mail" href="mailto:beyondthemetrics@iut-dhaka.edu">beyondthemetrics@iut-dhaka.edu</a></p>
+  <div class="m-pres">
+    <b>Faiyaz Bin Shafiq</b><span>President</span>
+    <a href="mailto:faiyazshafiq@iut-dhaka.edu">faiyazshafiq@iut-dhaka.edu</a>
+    <a href="tel:+8801829927207">01829927207</a>
+  </div>
+  <h4>Organised by</h4>
+  <div class="m-dept">
+    <img src="assets/dept.webp" alt="BTM Department, IUT" width="192" height="192" loading="lazy" decoding="async">
+    <p>Department of Business and Technology Management<br>Islamic University of Technology</p>
+  </div>
+  <h4>Explore</h4>
+  <div class="m-footLinks">
+    <a href="#m-comp">Competitions</a>
+    <a href="#m-time">Timeline</a>
+    <a href="#m-seasons">Season 3 champions</a>
+    <a href="#m-register">Register</a>
+    <a href="#m-faq">Questions</a>
+    <a href="#m-top">Back to top</a>
+  </div>
+  <p class="m-footBase">Beyond the Metrics · Season 4<br>Grand finale at IUT · 22 January 2027 · All dates tentative</p>
+</footer>
+
+<div class="m-bottom" id="mBottom">
+  <div class="m-bottomTxt"><b id="mBottomTitle">Registration closes 31 Dec</b><span id="mBottomSub">Five competitions · ৳6,60,000 prize pool</span></div>
+  <a class="m-btn m-btnGo" href="#m-register" data-m-reg>Register →</a>
+</div>
+
+<div class="m-view" id="mRb" role="dialog" aria-modal="true" aria-labelledby="mRbTitle" hidden>
+  <div class="m-viewTop">
+    <p class="m-viewHead"><small>Official rulebook</small><b id="mRbTitle"></b></p>
+    <span class="m-viewCount" id="mRbCount" aria-hidden="true"></span>
+    <button type="button" class="m-viewBtn m-icon" id="mRbZoom" aria-label="Zoom in" aria-pressed="false">＋</button>
+    <a class="m-viewBtn" id="mRbOpen" href="#" target="_blank" rel="noopener">Open PDF</a>
+    <a class="m-viewBtn m-icon" id="mRbDl" href="#" download aria-label="Download the rulebook PDF">↓</a>
+    <button type="button" class="m-viewBtn m-icon" id="mRbClose" aria-label="Close rulebook">✕</button>
+  </div>
+  <div class="m-rbScroll" id="mRbScroll" tabindex="0" aria-label="Rulebook pages, scroll to read">
+    <div class="m-rbPages" id="mRbPages"></div>
+    <p class="m-rbEnd" id="mRbEnd"></p>
+  </div>
+</div>
+
+<div class="m-view" id="mLb" role="dialog" aria-modal="true" aria-label="Season 3 champion photo" hidden>
+  <div class="m-viewTop">
+    <p class="m-viewHead"><small>Season 3 · Hall of champions</small><b id="mLbTitle"></b></p>
+    <span class="m-viewCount" id="mLbCount" aria-hidden="true"></span>
+    <button type="button" class="m-viewBtn m-icon" id="mLbClose" aria-label="Close photo">✕</button>
+  </div>
+  <figure class="m-lbFig"><img id="mLbImg" alt="" decoding="async"></figure>
+  <div class="m-lbNav">
+    <button type="button" id="mLbPrev" aria-label="Previous photo">‹</button>
+    <span class="m-lbDots" id="mLbDots" aria-hidden="true"></span>
+    <button type="button" id="mLbNext" aria-label="Next photo">›</button>
+  </div>
+</div>
+</div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P9K2HFMJ"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -3670,6 +4357,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function(){
 "use strict";
+/* Phones (<=899px) run the recreated mobile edition (#mRoot +
+   its controller at the end of <body>); this desktop script
+   stands down there so a phone never pays for desktop motion,
+   menus or countdown machinery it cannot see. >=900px is
+   untouched. Crossing the breakpoint reloads into the other
+   edition (handled by the mobile controller). */
+if(innerWidth<900)return;
 document.documentElement.classList.add('js');
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -5785,6 +6479,484 @@ function confettiBurst(){
    competed with the menu and first scroll in in-app browsers;
    phones now get the 560px files, light enough to decode as
    they approach) */
+})();
+</script>
+<script>
+/* Mobile edition controller (<=899px only). Desktop runs its own
+   script above; this one never touches desktop markup. Everything
+   here is transform/opacity or textContent — no layout thrash, no
+   scroll listeners doing work per frame (observers instead), and
+   timers pause while hidden/off-screen, for low-end phones and
+   social in-app webviews. */
+(function(){
+"use strict";
+if(innerWidth>=900)return;
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function buzz(p){if(!RM&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+/* crossing the breakpoint (rotate / desktop-view toggle) swaps
+   editions cleanly instead of leaving a half-wired page */
+var wasMobile=true;
+addEventListener('resize',function(){
+  var m=innerWidth<900;
+  if(m!==wasMobile){wasMobile=m;location.reload()}
+},{passive:true});
+
+/* ---------- data (same facts as desktop) ---------- */
+var CLOSE=new Date('2027-01-01T00:00:00+06:00');       /* printed close: end of 31 Dec 2026 */
+var SCHOOL_CLOSE=new Date('2027-01-18T00:00:00+06:00');/* Quiz/Poster quiet extension, never printed */
+var FINALE=new Date('2027-01-22T00:00:00+06:00');
+var C=[
+ {n:'BizMetrics',cat:'University',fee:680,who:'Teams of 2–4'},
+ {n:'AdMetrics',cat:'University',fee:580,who:'Teams of 2–4'},
+ {n:'PitchMetrics',cat:'University',fee:480,who:'Individuals'},
+ {n:'QuizMetrics',cat:'School / College',fee:450,who:'Teams of 3'},
+ {n:'PosterMetrics',cat:'School / College',fee:310,who:'Teams of 3'}
+];
+var GROUPS=[{cat:'University',label:'University Based'},{cat:'School / College',label:'School/College Based'}];
+var FORMS=[
+ 'https://docs.google.com/forms/d/e/1FAIpQLSd-NbVbH_ZzJNhcmKfswCqoJrrvN_Fw-UbNwcZFCZF3RHypCg/viewform',
+ 'https://docs.google.com/forms/d/e/1FAIpQLSecpOPTy2djeZWUkPeo2-uLCchLCp6RTut8Bh0L-dUAnrTYPA/viewform',
+ 'https://docs.google.com/forms/d/e/1FAIpQLSdmhGCjMtUVsbGClGVPK7yGOG7JS8x6vPA-AATJRRdQkhhy5g/viewform',
+ 'https://docs.google.com/forms/d/e/1FAIpQLSd8ztcQcKLEZCi1Q9WCHw8QpcURM3BOgzSZ9hGQDVAjRFNlCA/viewform',
+ 'https://docs.google.com/forms/d/e/1FAIpQLSf1L1cDVl6CtuFo_PG_utgU_M1QJ3shdaiYIcI31lufkt50Ww/viewform'
+];
+var RULEBOOKS=[
+ {pdf:'assets/rulebooks/bizmetrics-rulebook.pdf',slug:'biz',pages:9,links:[
+  {p:2,go:3,x:6.388,y:17.328,w:20.422,h:1.811,label:'Event Overview'},
+  {p:2,go:3,x:6.388,y:21.01,w:14.501,h:1.811,label:'Eligibility'},
+  {p:2,go:3,x:6.388,y:24.692,w:17.525,h:1.811,label:'Registration'},
+  {p:2,go:4,x:6.388,y:28.374,w:26.974,h:1.811,label:'Competition Structure'},
+  {p:2,go:5,x:6.388,y:32.056,w:27.352,h:1.811,label:'Submission Guidelines'},
+  {p:2,go:5,x:6.388,y:35.738,w:28.36,h:1.811,label:'Presentation Guidelines'},
+  {p:2,go:6,x:6.388,y:39.42,w:24.958,h:1.811,label:'Assessment Criteria'},
+  {p:2,go:6,x:6.388,y:43.102,w:22.06,h:1.811,label:'Code of Conduct'},
+  {p:2,go:7,x:6.388,y:46.784,w:35.037,h:1.811,label:'Plagiarism and AI Usage Policy'},
+  {p:2,go:7,x:6.388,y:50.466,w:26.722,h:1.811,label:'Disqualification Policy'},
+  {p:2,go:8,x:6.388,y:54.148,w:14.249,h:1.811,label:'Timeline'},
+  {p:2,go:8,x:6.388,y:57.83,w:16.139,h:1.811,label:'Disclaimer'},
+  {p:2,go:9,x:6.388,y:61.512,w:25.21,h:1.811,label:'Contact Information'},
+  {p:9,href:'https://www.facebook.com/beyond.the.metrics',x:25.732,y:46.01,w:16.922,h:1.894,label:'Beyond the Metrics on Facebook'},
+  {p:9,href:'https://docs.google.com/forms/d/e/1FAIpQLSd-NbVbH_ZzJNhcmKfswCqoJrrvN_Fw-UbNwcZFCZF3RHypCg/viewform',x:26.437,y:47.904,w:15.23,h:1.894,label:'BizMetrics registration form'}]},
+ {pdf:'assets/rulebooks/admetrics-rulebook.pdf',slug:'ad',pages:9,links:[
+  {p:5,href:'https://docs.google.com/forms/d/e/1FAIpQLSecpOPTy2djeZWUkPeo2-uLCchLCp6RTut8Bh0L-dUAnrTYPA/viewform',x:38.232,y:43.655,w:8.063,h:2.138,label:'AdMetrics registration form'},
+  {p:5,href:'https://docs.google.com/forms/d/e/1FAIpQLSecpOPTy2djeZWUkPeo2-uLCchLCp6RTut8Bh0L-dUAnrTYPA/viewform',x:39.849,y:84.786,w:6.426,h:2.227,label:'AdMetrics registration form'}]},
+ {pdf:'assets/rulebooks/pitchmetrics-rulebook.pdf',slug:'pitch',pages:11,links:[]},
+ {pdf:'assets/rulebooks/quizmetrics-rulebook.pdf',slug:'quiz',pages:7,links:[
+  {p:2,go:3,x:12,y:33,w:67.8,h:6,label:'Event Description'},
+  {p:2,go:4,x:12,y:41,w:67.8,h:11.3,label:'Round Details'},
+  {p:2,go:5,x:12,y:54.3,w:67.8,h:9.5,label:'Eligibility and Registration'},
+  {p:2,go:6,x:12,y:66,w:67.8,h:8.7,label:'Team Specification and Disclaimer'},
+  {p:2,go:7,x:12,y:76.8,w:67.8,h:8.6,label:'Communication and Contact Information'},
+  {p:5,href:'https://docs.google.com/forms/d/e/1FAIpQLSd8ztcQcKLEZCi1Q9WCHw8QpcURM3BOgzSZ9hGQDVAjRFNlCA/viewform',x:17.8,y:83.8,w:45.4,h:3,label:'QuizMetrics registration form'},
+  {p:7,href:'mailto:tabassum22@iut-dhaka.edu',x:29.5,y:62.6,w:51,h:2.5,label:'Email Tabassum Chowdhury'},
+  {p:7,href:'mailto:anushkamim@iut-dhaka.edu',x:29.6,y:83.8,w:52,h:2.5,label:'Email Anushka Islam Mim'}]},
+ null];
+function phase(){var n=Date.now();return n<CLOSE.getTime()?'open':n<SCHOOL_CLOSE.getTime()?'school':'closed'}
+function segOpen(i){var p=phase();return p==='open'||(p==='school'&&C[i].cat==='School / College')}
+function groupLabel(cat){return cat==='University'?'University Based':'School/College Based'}
+var fmt=(typeof Intl!=='undefined'&&Intl.NumberFormat)?new Intl.NumberFormat('en-IN'):null;
+function tk(n){return '৳'+(fmt?fmt.format(n):n)}
+
+/* ---------- ticker (two copies, seamless -50% loop) ---------- */
+var K=['Five competitions','৳6,60,000 prize pool','Biz · Ad · Pitch — University Based','Quiz · Poster — School/College Based','Grand finale at IUT · 22 January 2027','Registration 17–31 December 2026','Season 4'];
+var kHtml=K.map(function(x){return '<span>'+x+'</span>'}).join('');
+$('#mTrack').innerHTML=kHtml+kHtml;
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){
+    $('#mTicker').classList.toggle('m-paused',!es[0].isIntersecting||document.hidden);
+  }).observe($('#mTicker'));
+}
+
+/* ---------- reveal on scroll (once each) ---------- */
+var rvs=$$('.m-rv');
+if(RM||!('IntersectionObserver' in window)){
+  rvs.forEach(function(el){el.classList.add('m-in')});
+}else{
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('m-in');io.unobserve(e.target)}
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  rvs.forEach(function(el){io.observe(el)});
+}
+
+/* ---------- menu sheet ---------- */
+var sheet=$('#mSheet'),menuBtn=$('#mMenuBtn'),lastFocus=null;
+function setSheet(open){
+  sheet.classList.toggle('m-open',open);
+  sheet.setAttribute('aria-hidden',open?'false':'true');
+  menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  document.documentElement.classList.toggle('m-lock',open);
+  if(open){lastFocus=document.activeElement;$('#mSheetClose').focus({preventScroll:true})}
+  else if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+menuBtn.addEventListener('click',function(){buzz(8);setSheet(true)});
+$('#mSheetClose').addEventListener('click',function(){setSheet(false)});
+sheet.addEventListener('click',function(e){
+  if(e.target===sheet||e.target.closest('a'))setSheet(false);
+});
+
+/* ---------- countdown ---------- */
+var cd=$('#mCd'),ch=$('#mCh'),cm=$('#mCm'),cs=$('#mCs'),csr=$('#mCountSr');
+var countVisible=true,lastPhase=phase();
+function pad(n){return (n<10?'0':'')+n}
+function tick(){
+  var p=phase();
+  if(p!==lastPhase){lastPhase=p;applyState()}
+  if(document.hidden||!countVisible)return;
+  var open=p==='open';
+  var ms=Math.max(0,(open?CLOSE:FINALE)-Date.now());
+  var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  if(cd.textContent!==pad(d))cd.textContent=pad(d);
+  if(ch.textContent!==pad(h))ch.textContent=pad(h);
+  if(cm.textContent!==pad(m))cm.textContent=pad(m);
+  if(cs.textContent!==pad(s))cs.textContent=pad(s);
+  var plain=(open?'Registration closes in ':'Grand finale in ')+d+' days, '+h+' hours, '+m+' minutes';
+  if(csr.textContent!==plain)csr.textContent=plain;
+  var bt=$('#mBottomTitle');
+  var bTxt=open?('Registration closes 31 Dec · '+d+(d===1?' day':' days')+' left'):'Grand finale · 22 Jan 2027';
+  if(bt.textContent!==bTxt)bt.textContent=bTxt;
+}
+(function loop(){tick();setTimeout(loop,1025-(Date.now()%1000))})();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){
+    countVisible=es[0].isIntersecting;
+    if(countVisible)tick();
+  }).observe($('#mCount'));
+}
+
+/* ---------- registration box ---------- */
+$('#mCk').innerHTML=GROUPS.map(function(g){
+  return '<div class="m-ckGroup"><h4>'+g.label+'</h4>'
+    +C.map(function(c,i){
+      if(c.cat!==g.cat)return '';
+      return '<label class="m-ck" id="mCk'+i+'">'
+        +'<input type="checkbox" id="mC'+i+'" aria-label="'+c.n+', registration fee '+tk(c.fee)+'">'
+        +'<span class="m-ckBox" aria-hidden="true"></span>'
+        +'<span class="m-ckTxt"><span class="m-ckName">'+c.n+'</span>'
+        +'<small>'+c.who+'</small>'
+        +'<small data-m-fee="'+i+'">Registration fee '+tk(c.fee)+'</small></span>'
+        +'<span class="m-ckFee" data-m-amt="'+i+'">'+tk(c.fee)+'</span></label>';
+    }).join('')+'</div>';
+}).join('');
+function selIdx(){return C.map(function(c,i){return $('#mC'+i).checked?i:-1}).filter(function(i){return i>=0})}
+function caOn(){return $('#mCa').checked}
+function caOff(c){return c.cat==='University'?60:50}
+function sync(){
+  var idx=selIdx(),chosen=idx.map(function(i){return C[i]});
+  var sub=chosen.reduce(function(t,c){return t+c.fee},0);
+  var disc=caOn()?chosen.reduce(function(t,c){return t+caOff(c)},0):0;
+  var pay=sub-disc;
+  $('#mSummary').textContent=chosen.length
+    ?chosen.map(function(c){return c.n}).join(' + ')+' · '+groupLabel(chosen[0].cat)
+    :'No competition selected yet';
+  $('#mTotalAmt').textContent=tk(pay);
+  $('#mTotalLbl').textContent=disc?'You pay':'Registration fee total';
+  var brk=$('#mBreak');brk.hidden=!disc;
+  if(disc){
+    $('#mSub').textContent=tk(sub);
+    $('#mDiscLbl').textContent='CA discount ('+chosen.length+' × '+tk(caOff(chosen[0]))+')';
+    $('#mDisc').textContent='−'+tk(disc);
+  }
+  $('#mCaRate').innerHTML=chosen.length
+    ?'<b>'+tk(caOff(chosen[0]))+' off per competition</b> · '+groupLabel(chosen[0].cat)+'. Enter your CA code in the registration form.'
+    :'<b>৳60 off</b> per University Based competition · <b>৳50 off</b> per School/College Based competition. Enter your CA code in the registration form.';
+  $$('[data-m-fee]').forEach(function(el){
+    var i=+el.getAttribute('data-m-fee'),c=C[i];
+    el.innerHTML=(phase()==='school'&&!segOpen(i))?'Registration closed'
+      :caOn()?'Registration fee <s>'+tk(c.fee)+'</s> '+tk(c.fee-caOff(c))+' with CA reference'
+      :'Registration fee '+tk(c.fee);
+    var amt=$('[data-m-amt="'+i+'"]');
+    if(amt)amt.innerHTML=caOn()?'<s>'+tk(c.fee)+'</s> '+tk(c.fee-caOff(c)):tk(c.fee);
+  });
+  var btn=$('#mRegBtn'),single=idx.length===1;
+  var ready=chosen.length>0&&idx.every(function(i){return segOpen(i)});
+  btn.setAttribute('aria-disabled',ready?'false':'true');
+  btn.href=single?FORMS[idx[0]]:'#m-register';
+  btn.textContent=idx.length>1?'Complete your registrations →':'Register →';
+  $('#mRegNext').innerHTML=!chosen.length?'Pick a competition above — each competition has its own registration form.'
+    :single?'Opens the official <b>'+chosen[0].n+'</b> registration form in a new tab — <b>team details and payment</b> are completed there.'
+    :'Each competition has its own form — tap <b>Complete your registrations</b> and complete one form per competition.';
+  if(disc&&chosen.length)$('#mRegNext').innerHTML+=' You pay <b>'+tk(pay)+'</b> in total — enter your <b>CA code</b> in '+(single?'the form':'each form')+' so the discount can be verified.';
+  $('#mPanel').hidden=true;
+}
+$$('#mCk input').forEach(function(x){
+  x.addEventListener('change',function(){
+    buzz(10);$('#mErr').textContent='';
+    var i=+x.id.slice(2),note=$('#mGroupNote');
+    if(x.checked){
+      var others=selIdx().filter(function(j){return j!==i&&C[j].cat!==C[i].cat});
+      if(others.length){
+        others.forEach(function(j){$('#mC'+j).checked=false});
+        note.textContent='Switched to '+groupLabel(C[i].cat)+' — your '+groupLabel(C[others[0]].cat)+' selections were cleared.';
+        note.hidden=false;
+      }else note.hidden=true;
+    }
+    sync();
+  });
+});
+$('#mCa').addEventListener('change',function(){buzz(10);sync()});
+function showPanel(){
+  var idx=selIdx(),panel=$('#mPanel');
+  panel.innerHTML='<h4 tabindex="-1">Complete your registrations</h4>'
+    +'<p>Each competition has its own registration form. Open and complete one form for every competition below.'
+    +(caOn()?' Fees below already include your <b>'+tk(caOff(C[idx[0]]))+' CA discount per competition</b> — enter your CA code in each form so it can be verified.':'')
+    +'</p>'
+    +idx.map(function(i){
+      var c=C[i];
+      return '<div class="m-fpRow"><span><b>'+c.n+'</b><small>Fee '
+        +(caOn()?'<s>'+tk(c.fee)+'</s> '+tk(c.fee-caOff(c))+' with CA reference':tk(c.fee))
+        +'</small></span><a class="m-fpBtn" href="'+FORMS[i]+'" target="_blank" rel="noopener">Open form →</a></div>';
+    }).join('');
+  panel.hidden=false;
+  /* Open-form buttons never change after a tap: the site cannot
+     see inside a Google Form, so it never claims "Done". */
+  scrollToEl(panel);
+}
+$('#mRegBtn').addEventListener('click',function(e){
+  var idx=selIdx();
+  if(phase()==='closed'||idx.some(function(i){return !segOpen(i)})){
+    e.preventDefault();
+    $('#mErr').textContent='Registration closed on 31 December 2026.';
+    buzz([30,40,30]);return;
+  }
+  if(!idx.length){
+    e.preventDefault();
+    $('#mErr').textContent='Choose at least one competition, then tap Register.';
+    var card=$('#mForm');
+    card.classList.remove('m-shake');void card.offsetWidth;card.classList.add('m-shake');
+    buzz([30,40,30]);
+    var first=$('#mCk input:not(:disabled)');
+    if(first)first.focus({preventScroll:true});
+    return;
+  }
+  $('#mErr').textContent='';buzz(12);
+  if(idx.length>1){e.preventDefault();showPanel()}
+  /* single: the anchor href opens that competition's own form */
+});
+$('#mForm').addEventListener('submit',function(e){e.preventDefault()});
+
+/* quick eased travel to a section (native smooth over ~7000px
+   crawls and janks in in-app webviews; this lands in ~450ms and
+   any touch/wheel cancels it instantly) */
+var scrollAnim=0;
+function jump(y){try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}
+function scrollToEl(el){
+  var y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-62);
+  if(RM){jump(y);return}
+  cancelAnimationFrame(scrollAnim);
+  var from=window.scrollY,dist=y-from,t0=null;
+  if(Math.abs(dist)<4)return;
+  function step(t){
+    if(!t0)t0=t;
+    var p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3);
+    jump(from+dist*e);
+    if(p<1)scrollAnim=requestAnimationFrame(step);
+  }
+  scrollAnim=requestAnimationFrame(step);
+}
+['touchstart','wheel'].forEach(function(ev){
+  addEventListener(ev,function(){cancelAnimationFrame(scrollAnim)},{passive:true});
+});
+/* card Register buttons: preselect that segment, go to the box */
+$$('[data-m-pick]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-m-pick');
+    if(!segOpen(i))return;
+    C.forEach(function(c,j){$('#mC'+j).checked=(j===i)});
+    $('#mGroupNote').hidden=true;$('#mErr').textContent='';
+    buzz(12);sync();
+    scrollToEl($('#m-register'));
+  });
+});
+
+/* ---------- open/closed state (printed dates never change) ---------- */
+function applyState(){
+  var p=phase(),open=p==='open';
+  $$('[data-m-pick]').forEach(function(b){
+    var i=+b.getAttribute('data-m-pick'),o=segOpen(i);
+    b.disabled=!o;
+    b.textContent=o?'Register for '+C[i].n+' →':'Registration closed';
+    b.classList.toggle('m-off',!o);
+  });
+  C.forEach(function(c,i){
+    var box=$('#mC'+i),o=segOpen(i);
+    box.disabled=!o;if(!o)box.checked=false;
+    $('#mCk'+i).classList.toggle('m-closed',!o);
+  });
+  $('#mCa').disabled=(p==='closed');
+  var hero=$('#mHeroReg');
+  hero.textContent=open?'Register →':'Registration closed';
+  hero.classList.toggle('m-off',!open);
+  $$('[data-m-reg]').forEach(function(a){
+    if(a!==hero)a.textContent=open?'Register':'Registration closed';
+  });
+  $('#mNote').textContent=open
+    ?'Registration is open until 31 December 2026.'
+    :'Registration closed on 31 December 2026.';
+  $('#mStatReg').textContent=open?'31 Dec 2026':'Closed';
+  $('#mStatRegLbl').textContent=open?'Registration closes':'Registration';
+  $('#mCountLbl').textContent=open?'Registration closes in':'Grand finale in';
+  $('#mCountDate').textContent=open?'31 DEC 2026':'22 JAN 2027';
+  sync();tick();
+}
+applyState();
+
+/* ---------- bottom bar: after hero, away near register/footer ---------- */
+var bottom=$('#mBottom'),pastHero=false,nearReg=false;
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){
+    pastHero=!es[0].isIntersecting;paintBottom();
+  },{rootMargin:'-70% 0px 0px 0px'}).observe($('.m-hero'));
+  new IntersectionObserver(function(es){
+    nearReg=es[0].isIntersecting;paintBottom();
+  }).observe($('#m-register'));
+}
+function paintBottom(){bottom.classList.toggle('m-show',pastHero&&!nearReg)}
+
+/* in-page anchors use the same quick travel instead of the
+   browser's long native smooth scroll */
+$$('#mRoot a[href^="#m-"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var el=document.getElementById(a.getAttribute('href').slice(1));
+    if(!el)return;
+    e.preventDefault();
+    try{history.pushState(null,'',a.getAttribute('href'))}catch(err){}
+    scrollToEl(el);
+  });
+});
+
+/* ---------- FAQ: one open at a time ---------- */
+$$('#mFaq details').forEach(function(d){
+  d.addEventListener('toggle',function(){
+    if(d.open){$$('#mFaq details').forEach(function(o){if(o!==d)o.open=false});buzz(6)}
+  });
+});
+
+/* ---------- rulebook viewer (pages read in-page, never a forced download) ---------- */
+var rb=$('#mRb'),rbScroll=$('#mRbScroll'),rbPages=$('#mRbPages'),rbBook=null,rbReturn=null;
+function rbPad(n){return (n<10?'0':'')+n}
+function openRule(i){
+  var book=RULEBOOKS[i];if(!book)return;
+  rbBook=book;rbReturn=document.activeElement;
+  $('#mRbTitle').textContent=C[i].n+' rulebook';
+  $('#mRbOpen').href=book.pdf;
+  $('#mRbDl').href=book.pdf;
+  rbScroll.classList.remove('m-zoomed');
+  $('#mRbZoom').setAttribute('aria-pressed','false');
+  $('#mRbZoom').textContent='＋';
+  var html='';
+  for(var n=1;n<=book.pages;n++){
+    var hot=(book.links||[]).filter(function(l){return l.p===n}).map(function(l){
+      var style='left:'+l.x+'%;top:'+l.y+'%;width:'+l.w+'%;height:'+l.h+'%';
+      return l.go
+        ?'<a class="m-rbHot" href="#" data-m-rbgo="'+l.go+'" style="'+style+'" aria-label="'+l.label+'"></a>'
+        :'<a class="m-rbHot" href="'+l.href+'" target="_blank" rel="noopener" style="'+style+'" aria-label="'+l.label+'"></a>';
+    }).join('');
+    html+='<div class="m-rbPage"><img src="assets/rulebooks/pages/'+book.slug+'-'+rbPad(n)+'.webp" alt="'+C[i].n+' rulebook, page '+n+' of '+book.pages+'" width="1241" height="1754" loading="'+(n<=2?'eager':'lazy')+'" decoding="async">'+hot+'</div>';
+  }
+  rbPages.innerHTML=html;
+  $('#mRbEnd').textContent='End of the '+C[i].n+' rulebook · '+book.pages+' pages';
+  $('#mRbCount').textContent='1 / '+book.pages;
+  rb.hidden=false;
+  document.documentElement.classList.add('m-lock');
+  rbScroll.scrollTop=0;
+  $('#mRbClose').focus({preventScroll:true});
+  buzz(8);
+}
+function closeRule(){
+  rb.hidden=true;rbPages.innerHTML='';
+  document.documentElement.classList.remove('m-lock');
+  if(rbReturn&&rbReturn.focus)rbReturn.focus({preventScroll:true});
+}
+$$('[data-m-rule]').forEach(function(b){
+  b.addEventListener('click',function(){openRule(+b.getAttribute('data-m-rule'))});
+});
+$('#mRbClose').addEventListener('click',closeRule);
+$('#mRbZoom').addEventListener('click',function(){
+  var on=rbScroll.classList.toggle('m-zoomed');
+  this.setAttribute('aria-pressed',on?'true':'false');
+  this.textContent=on?'－':'＋';
+  this.setAttribute('aria-label',on?'Zoom out':'Zoom in');
+});
+rbPages.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('[data-m-rbgo]'):null;
+  if(!a)return;
+  e.preventDefault();
+  var page=rbPages.children[+a.getAttribute('data-m-rbgo')-1];
+  if(page)rbScroll.scrollTo({top:page.offsetTop-14,behavior:RM?'auto':'smooth'});
+});
+var rbTick=false;
+rbScroll.addEventListener('scroll',function(){
+  if(rbTick||!rbBook)return;rbTick=true;
+  requestAnimationFrame(function(){
+    rbTick=false;
+    var mid=rbScroll.scrollTop+rbScroll.clientHeight*.4,cur=1;
+    for(var j=0;j<rbPages.children.length;j++){
+      if(rbPages.children[j].offsetTop<=mid)cur=j+1;
+    }
+    var t=cur+' / '+rbBook.pages;
+    var el=$('#mRbCount');
+    if(el.textContent!==t)el.textContent=t;
+  });
+},{passive:true});
+
+/* ---------- champions lightbox ---------- */
+var CHAMPS=[
+ {img:'assets/champions/season3-champions-group.webp',t:'Season 3 champions',alt:'Season 3 champions together on stage at the grand finale, confetti falling'},
+ {img:'assets/champions/bizmetrics-s3-champion.webp',t:'BizMetrics champion',alt:'BizMetrics Season 3 champion team holding their trophy and cheque on stage'},
+ {img:'assets/champions/admetrics-s3-champion.webp',t:'AdMetrics champion',alt:'AdMetrics Season 3 champion team holding their trophy and cheque on stage'},
+ {img:'assets/champions/pitchmetrics-s3-champion.webp',t:'PitchMetrics champion',alt:'PitchMetrics Season 3 champion holding the trophy and cheque on stage'},
+ {img:'assets/champions/quizmetrics-s3-champion.webp',t:'QuizMetrics champion',alt:'QuizMetrics Season 3 champion team holding their trophy and cheque on stage'},
+ {img:'assets/champions/postermetrics-s3-champion.webp',t:'PosterMetrics champion',alt:'PosterMetrics Season 3 champion team holding their trophy and cheque on stage'}
+];
+var lb=$('#mLb'),lbIdx=0,lbReturn=null;
+$('#mLbDots').innerHTML=CHAMPS.map(function(){return '<i></i>'}).join('');
+function lbShow(i){
+  lbIdx=(i+CHAMPS.length)%CHAMPS.length;
+  var c=CHAMPS[lbIdx],img=$('#mLbImg');
+  img.src=c.img;img.alt=c.alt;
+  $('#mLbTitle').textContent=c.t;
+  $('#mLbCount').textContent=(lbIdx+1)+' / '+CHAMPS.length;
+  $$('#mLbDots i').forEach(function(d,j){d.classList.toggle('m-on',j===lbIdx)});
+}
+function lbOpen(i){
+  lbReturn=document.activeElement;
+  lb.hidden=false;
+  document.documentElement.classList.add('m-lock');
+  lbShow(i);
+  $('#mLbClose').focus({preventScroll:true});
+  buzz(8);
+}
+function lbClose(){
+  lb.hidden=true;$('#mLbImg').removeAttribute('src');
+  document.documentElement.classList.remove('m-lock');
+  if(lbReturn&&lbReturn.focus)lbReturn.focus({preventScroll:true});
+}
+$$('[data-m-champ]').forEach(function(b){
+  b.addEventListener('click',function(){lbOpen(+b.getAttribute('data-m-champ'))});
+});
+$('#mLbClose').addEventListener('click',lbClose);
+$('#mLbPrev').addEventListener('click',function(){buzz(6);lbShow(lbIdx-1)});
+$('#mLbNext').addEventListener('click',function(){buzz(6);lbShow(lbIdx+1)});
+var touchX=null;
+lb.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){
+  if(touchX===null)return;
+  var dx=e.changedTouches[0].clientX-touchX;touchX=null;
+  if(Math.abs(dx)>48)lbShow(lbIdx+(dx<0?1:-1));
+},{passive:true});
+
+/* ---------- escape closes the topmost layer ---------- */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(!rb.hidden)closeRule();
+  else if(!lb.hidden)lbClose();
+  else if(sheet.classList.contains('m-open'))setSheet(false);
+});
 })();
 </script>
 </body>
