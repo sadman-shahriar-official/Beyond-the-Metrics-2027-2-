@@ -1237,9 +1237,9 @@ html.lite .tl li.lit .tlCard::before{animation-duration:1.5s}
   .card .desc{min-height:3.2em}
   /* Featured BizMetrics reads like the cards below it: logo top-left
      a touch larger, description under it on the same left edge as
-     AdMetrics/QuizMetrics. The right column carries the meta row
-     (baseline-aligned with the logo) and the buttons, so the wide
-     card stays balanced with no empty half. */
+     AdMetrics/QuizMetrics. The meta row sits in the right column
+     of that same description row, top-aligned with the
+     description text, so the wide card stays balanced. */
   .card.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     column-gap:52px;align-items:start}
   /* abspos children still take part in grid auto-placement, so pin
@@ -1249,7 +1249,7 @@ html.lite .tl li.lit .tlCard::before{animation-duration:1.5s}
   .card.feat .cardBody{display:contents}
   .card.feat .desc{grid-column:1;grid-row:2;min-height:0;max-width:none;
     border-top:1px solid rgba(227,207,255,.16);margin-top:20px;padding-top:20px}
-  .card.feat .meta{grid-column:2;grid-row:1;margin-top:0;align-self:end}
+  .card.feat .meta{grid-column:2;grid-row:2;margin-top:40px;align-self:start}
   .card.feat .meta .pz b{font-size:1.32rem}
   .card.feat .panel{grid-column:1/-1;grid-row:3;position:relative;z-index:1}
   .card.feat .acts{grid-column:2;grid-row:2;margin-top:20px;padding-top:20px;
@@ -3218,15 +3218,9 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
    poster text: a gold trophy for the champion centre on the
    tallest bar, silver for 1st runners-up left, bronze for 2nd
    runners-up right, and each prize written on its bar. The
-   trophies are the winged cup with purple ribbons, star-and-
-   laurel medallion and black plinth, in gold, silver and
-   bronze (assets/trophy-*.webp, cut out from the approved
-   artwork). Their height/width proportions and their sizes
-   relative to each other are exactly as in that artwork:
-   the gold keeps the width the podium always gave it, and
-   silver/bronze scale from it by the artwork's own ratio
-   (0.66), height following width untouched — never stretched
-   or squashed. Ad/Pitch keep one
+   trophies are one inline SVG cup (#podCup) recoloured per
+   place through --cup/--cupD/--cupL, so all fifteen cost one
+   small symbol and no images or animation. Ad/Pitch keep one
    centred line for the other benefits that complete their
    total, so every podium adds up to the figure above it.
    Sizes scale from the podium's own width (cqw), so the same
@@ -3234,9 +3228,7 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
    phone Desktop view and the wide featured BizMetrics card,
    where it sits centred in the middle of the card, above the
    See the rounds / Rulebook / Register buttons like every other
-   segment, at the same width as their podiums, centred above
-   the buttons. Each trophy keeps a soft premium glow in its
-   metal colour. */
+   segment, at the same width as their podiums. */
 .prizeBreak{margin-top:22px;padding-top:18px;position:relative;z-index:1;
   border-top:1px solid rgba(227,207,255,.16)}
 .podium{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -3246,21 +3238,23 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
   background:radial-gradient(50% 100% at 50% 100%,rgba(195,15,254,.38),transparent 70%)}
 .pod{position:relative;z-index:1;grid-row:1;display:flex;flex-direction:column;
   align-items:center;justify-content:flex-end;text-align:center;min-width:0}
-.pod1{grid-column:2;--glow:rgba(245,185,33,.34)}
-.pod2{grid-column:1;--glow:rgba(205,220,240,.30)}
-.pod3{grid-column:3;--glow:rgba(220,140,85,.30)}
-/* soft premium halo behind each cup, in its metal colour —
-   a plain radial gradient, so it costs no blur or animation */
-.pod::before{content:"";position:absolute;top:-4%;left:50%;width:135%;
-  aspect-ratio:1;transform:translateX(-50%);pointer-events:none;
-  background:radial-gradient(circle,var(--glow) 0%,transparent 62%)}
-.podTrophy{position:relative;z-index:1;display:block;height:auto;
-  margin-bottom:-3px;flex:none;
+.pod1{grid-column:2;--cup:#F2B01E;--cupD:#B97A08;--cupL:#FFE29A}
+.pod2{grid-column:1;--cup:#C9D2DE;--cupD:#8B98A8;--cupL:#FFFFFF}
+.pod3{grid-column:3;--cup:#CD7F52;--cupD:#8F4E28;--cupL:#F2B98A}
+.podTrophy{display:block;height:auto;margin-bottom:-3px;flex:none;
   filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 .pod1 .podTrophy{width:84px;
-  filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(245,185,33,.5))}
-.pod2 .podTrophy{width:56px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 13px rgba(205,220,240,.45))}
-.pod3 .podTrophy{width:56px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 13px rgba(220,140,85,.45))}
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(245,185,33,.35))}
+.pod2 .podTrophy{width:68px}
+.pod3 .podTrophy{width:60px}
+.podCupRank{font-family:Montserrat,sans-serif;font-weight:700;font-size:17px;
+  text-anchor:middle;fill:rgba(43,20,0,.66)}
+.pod2 .podCupRank{fill:rgba(30,41,59,.62)}
+.pod3 .podCupRank{fill:rgba(69,26,3,.66)}
+.podSpark{position:absolute;width:14px;height:14px;background:#FFD75E;opacity:.9;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.podSpark.sa{left:5%;top:5%}
+.podSpark.sb{right:3%;top:19%;width:9px;height:9px;opacity:.7}
 .podStep{position:relative;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:3px;width:100%;padding:14px 4px 8px;
   border-radius:12px 12px 4px 4px;border:1px solid rgba(227,207,255,.34);
@@ -3291,8 +3285,8 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
   .prizeBreak{container-type:inline-size}
   .podium{gap:clamp(6px,1.8cqw,12px)}
   .pod1 .podTrophy{width:clamp(66px,20cqw,100px)}
-  .pod2 .podTrophy{width:clamp(44px,13.2cqw,66px)}
-  .pod3 .podTrophy{width:clamp(44px,13.2cqw,66px)}
+  .pod2 .podTrophy{width:clamp(54px,16cqw,80px)}
+  .pod3 .podTrophy{width:clamp(50px,14.5cqw,74px)}
   .pod1 .podStep{height:clamp(76px,21cqw,108px)}
   .pod2 .podStep{height:clamp(64px,17.5cqw,90px)}
   .pod3 .podStep{height:clamp(54px,14.5cqw,76px)}
@@ -3301,28 +3295,35 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
   .podNote{font-size:clamp(11px,3.4cqw,.84rem)}
 }
 @media(min-width:900px){
-  /* Featured card reads in the same order as every other segment
-     card: description, then the podium, then the rounds panel,
-     then See the rounds / Rulebook / Register. The wide card's
-     top row keeps the logo left and the meta right; under it the
-     description spans the card, and the podium sits truly centred
-     in the middle of the card — above the buttons, never under
-     them — at exactly the width the other segments' podiums get
-     inside their half-width cards (half the card's inner width,
-     less the cards gap and card padding). The button block is
-     centred at that same width under the podium, so BizMetrics
-     mirrors Ad/Pitch/Quiz instead of spreading wider or hanging
-     under the right-hand button column. */
-  .card.feat .desc{grid-column:1/-1;grid-row:2;text-align:center}
+  /* Featured card keeps its original side description: logo on
+     the left, description under it on the left, and the meta row
+     (total prize pool / teams / registration fee) brought down
+     into that same description row on the right, its values
+     top-aligned with the description's first line (the
+     description's 20px margin + 20px padding above its text).
+     Below that, the podium sits truly centred in the middle of
+     the card — above the buttons, never under them — at exactly
+     the width the other segments' podiums get inside their
+     half-width cards (half the card's inner width, less the
+     cards gap and card padding). Under it the buttons are the
+     normal pills every segment uses — same height, font and
+     padding — in one row centred in the card, at their natural
+     width instead of stretched to the podium width. */
+  .card.feat .desc{grid-column:1;grid-row:2;text-align:left}
   .card.feat .prizeBreak{grid-column:1/-1;grid-row:3;justify-self:center;
     width:calc(50% - 40px);margin:26px auto 0;padding-top:0;border-top:0}
   .card.feat .panel{grid-column:1/-1;grid-row:4}
   .card.feat .acts{grid-column:1/-1;grid-row:5;justify-self:center;
-    width:calc(50% - 40px);margin:28px auto 0;padding-top:0;border-top:0}
+    display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+    width:auto;margin:28px auto 0;padding-top:0;border-top:0}
+  .card.feat .acts>*{flex:none}
 }
 @media(min-width:900px) and (max-width:1100px){
-  /* same match at Desktop-view widths, where card padding is 26px */
-  .card.feat .prizeBreak,.card.feat .acts{width:calc(50% - 36px)}
+  /* same podium match at Desktop-view widths, where card
+     padding is 26px; buttons keep their normal size */
+  .card.feat .prizeBreak{width:calc(50% - 36px)}
+  .card.feat .acts .roundsBtn,.card.feat .acts .btn{
+    padding-inline:24px;font-size:15px;white-space:nowrap}
 }
 @media print{.prizeBreak{break-inside:avoid}}
 </style>
@@ -3332,7 +3333,31 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P9K2HFMJ"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="glCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  .29 .63 .23 0 0  .29 .63 .23 0 0  0 0 0 1 0"/></filter><filter id="glPurple" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".19 .42 .15 0 0  .015 .03 .01 0 0  .25 .54 .2 0 0  0 0 0 1 0"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="glCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  .29 .63 .23 0 0  .29 .63 .23 0 0  0 0 0 1 0"/></filter><filter id="glPurple" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".19 .42 .15 0 0  .015 .03 .01 0 0  .25 .54 .2 0 0  0 0 0 1 0"/></filter><g id="podCup">
+<path d="M30 28C12 24 8 48 28 56" fill="none" style="stroke:var(--cupD)" stroke-width="8" stroke-linecap="round"/>
+<path d="M90 28C108 24 112 48 92 56" fill="none" style="stroke:var(--cupD)" stroke-width="8" stroke-linecap="round"/>
+<path d="M29 30C16 27 13 45 27 52" fill="none" style="stroke:var(--cupL)" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+<path d="M91 30C104 27 107 45 93 52" fill="none" style="stroke:var(--cupL)" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+<path d="M28 16H92C92 42 79 60 60 60C41 60 28 42 28 16Z" style="fill:var(--cup)"/>
+<path d="M76 16H92C92 42 79 60 60 60C71 50 77 34 76 16Z" style="fill:var(--cupD)" opacity=".55"/>
+<path d="M35 22C36 38 42 50 51 56C41 51 33 38 32 24Z" style="fill:var(--cupL)" opacity=".75"/>
+<path d="M28 16H92L91.4 23H28.6Z" style="fill:var(--cupD)" opacity=".65"/>
+<ellipse cx="60" cy="16" rx="32" ry="5.5" style="fill:var(--cupL)"/>
+<ellipse cx="60" cy="16" rx="25" ry="3.6" style="fill:var(--cupD)" opacity=".75"/>
+<circle cx="29" cy="28" r="4" style="fill:var(--cupD)"/><circle cx="91" cy="28" r="4" style="fill:var(--cupD)"/>
+<path d="M43 54C38.5 48 38 39 42 32" fill="none" stroke="rgba(0,0,0,.32)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M77 54C81.5 48 82 39 78 32" fill="none" stroke="rgba(0,0,0,.32)" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="rgba(0,0,0,.3)"><circle cx="40" cy="45" r="1.6"/><circle cx="40.6" cy="38" r="1.6"/><circle cx="44" cy="31.5" r="1.6"/><circle cx="80" cy="45" r="1.6"/><circle cx="79.4" cy="38" r="1.6"/><circle cx="76" cy="31.5" r="1.6"/></g>
+<polygon points="60,25 61.7,29 66,29.4 62.8,32.2 63.8,36.4 60,34 56.2,36.4 57.2,32.2 54,29.4 58.3,29" fill="rgba(0,0,0,.34)"/>
+<path d="M53 60H67L69 76H51Z" style="fill:var(--cup)"/>
+<path d="M62 60H67L69 76H63Z" style="fill:var(--cupD)" opacity=".55"/>
+<rect x="46" y="76" width="28" height="6" rx="3" style="fill:var(--cupD)"/>
+<path d="M40 82H80L84 102H36Z" fill="#341060" stroke="rgba(227,207,255,.4)" stroke-width="1"/>
+<path d="M40 82H80L81 87H39Z" fill="#fff" opacity=".1"/>
+<rect x="48" y="89" width="24" height="7" rx="2" style="fill:var(--cup)"/>
+<rect x="48" y="93.4" width="24" height="2.6" rx="1.3" style="fill:var(--cupD)" opacity=".5"/>
+<rect x="37" y="100.4" width="46" height="1.8" rx=".9" fill="#000" opacity=".35"/>
+</g></defs></svg>
 
 <div id="prog" aria-hidden="true"></div>
 <div id="curR" aria-hidden="true"></div>
@@ -3848,22 +3873,22 @@ var BOOK_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
    champion trophy centre on the tallest bar, silver 1st
    runners-up left, bronze 2nd runners-up right, each prize
    written on its bar. The DOM order stays champion-first for
-   screen readers; CSS grid columns place each place. The
-   three trophy images are shared by all five podiums and
-   lazy-loaded, with intrinsic sizes so nothing shifts. */
+   screen readers; CSS grid columns place each place. One
+   shared SVG cup recoloured per place — no images, no extra
+   animation, so low-end phones pay nothing for it. */
 function prizeBreakHtml(c){
   var ranks=['Champion','1st runners-up','2nd runners-up'];
-  var cups=[['assets/trophy-gold.webp',330,456],
-            ['assets/trophy-silver.webp',240,356],
-            ['assets/trophy-bronze.webp',240,355]];
+  var short=['1st','2nd','3rd'];
   return '<div class="prizeBreak" role="group" aria-label="Prize breakdown: champion '
     +c.bd[0]+', 1st runners-up '+c.bd[1]+', 2nd runners-up '+c.bd[2]
     +(c.bn?', '+c.bn.replace('+ ','plus '):'')+'">'
     +'<div class="podium" aria-hidden="true">'
     +c.bd.map(function(amt,j){
       return '<span class="pod pod'+(j+1)+'">'
-        +'<img class="podTrophy" src="'+cups[j][0]+'" width="'+cups[j][1]
-        +'" height="'+cups[j][2]+'" alt="" loading="lazy" decoding="async" draggable="false">'
+        +(j===0?'<i class="podSpark sa"></i><i class="podSpark sb"></i>':'')
+        +'<svg class="podTrophy" viewBox="0 0 120 112" focusable="false">'
+        +'<use href="#podCup"></use>'
+        +'<text class="podCupRank" x="60" y="52">'+short[j]+'</text></svg>'
         +'<span class="podStep"><span class="podAmt">'+amt+'</span>'
         +'<span class="podRank">'+ranks[j]+'</span></span></span>';
     }).join('')
