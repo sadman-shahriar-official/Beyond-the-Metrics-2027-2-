@@ -3211,74 +3211,118 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
   #mMenu.mScroll{padding-right:8px}
 }
 
-/* ===== segment total prize pool + podium breakdown =====
+/* ===== segment total prize pool + trophy podium =====
    Each segment card shows its total prize pool in the meta row
    (the pill above), and directly under that row a podium splits
-   the total: champion centre on the tallest, brightest step,
-   1st runners-up left, 2nd runners-up right. Ad/Pitch add one
+   the total the way the prize poster does — podium only, no
+   poster text: a gold trophy for the champion centre on the
+   tallest bar, silver for 1st runners-up left, bronze for 2nd
+   runners-up right, and each prize written on its bar. The
+   trophies are the winged cup with purple ribbons, star-and-
+   laurel medallion and black plinth, in gold, silver and
+   bronze (assets/trophy-*.webp, cut out from the approved
+   artwork). Their height/width proportions and their sizes
+   relative to each other are exactly as in that artwork:
+   the gold keeps the width the podium always gave it, and
+   silver/bronze scale from it by the artwork's own ratio
+   (0.66), height following width untouched — never stretched
+   or squashed. Ad/Pitch keep one
    centred line for the other benefits that complete their
    total, so every podium adds up to the figure above it.
-   Static gradients and borders only — no animation, no images,
-   nothing for a low-end phone to composite while scrolling.
-   Type and step heights scale from the podium's own width
-   (cqw), so the same block fits a 320px phone card, the
-   half-width desktop cards, phone Desktop view and the wide
-   featured BizMetrics card, where it spans the full card under
-   the logo/description and meta/buttons columns. */
+   Sizes scale from the podium's own width (cqw), so the same
+   block fits a 320px phone card, the half-width desktop cards,
+   phone Desktop view and the wide featured BizMetrics card,
+   where it sits centred in the middle of the card, above the
+   See the rounds / Rulebook / Register buttons like every other
+   segment, at the same width as their podiums, centred above
+   the buttons. Each trophy keeps a soft premium glow in its
+   metal colour. */
 .prizeBreak{margin-top:22px;padding-top:18px;position:relative;z-index:1;
   border-top:1px solid rgba(227,207,255,.16)}
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+.podium{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:8px;align-items:stretch}
-.pod{display:flex;flex-direction:column;align-items:center;
-  justify-content:flex-end;text-align:center;min-width:0}
-.pod1{grid-column:2}.pod2{grid-column:1}.pod3{grid-column:3}
-.podMedal{display:flex;align-items:center;justify-content:center;
-  width:26px;height:26px;border-radius:50%;flex:none;
-  font-family:Montserrat,sans-serif;font-weight:600;font-size:.8rem;
-  color:var(--la);border:1px solid rgba(227,207,255,.55);
-  background:rgba(170,11,226,.18)}
-.pod1 .podMedal{width:30px;height:30px;font-size:.9rem;color:#2A0750;
-  border-color:#fff;background:linear-gradient(160deg,#fff,var(--la));
-  box-shadow:0 0 0 4px rgba(195,15,254,.22),0 6px 16px -6px rgba(195,15,254,.8)}
-.podAmt{margin-top:8px;font-family:Montserrat,'Noto Sans Bengali',sans-serif;
-  font-weight:600;font-size:.82rem;line-height:1.25;color:#fff;white-space:nowrap}
-.pod1 .podAmt{color:var(--la)}
-.podRank{display:flex;align-items:flex-end;justify-content:center;
-  min-height:1.3em;margin-top:2px;font-size:.68rem;font-weight:600;
-  line-height:1.25;letter-spacing:.04em;text-transform:uppercase;
-  color:rgba(243,232,255,.72)}
-.podStep{display:block;width:100%;margin-top:8px;border-radius:10px 10px 4px 4px;
-  border:1px solid rgba(227,207,255,.28);border-bottom:0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-.pod1 .podStep{height:44px;border-color:rgba(227,207,255,.55);
-  background:linear-gradient(180deg,var(--ac),var(--vi) 55%,#6908A9)}
-.pod2 .podStep{height:32px;
-  background:linear-gradient(180deg,#8E1CC4,#4A0A78)}
-.pod3 .podStep{height:22px;
-  background:linear-gradient(180deg,#5B1490,#2A0750)}
+.podium::before{content:"";position:absolute;left:4%;right:4%;bottom:-6px;
+  height:26px;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(195,15,254,.38),transparent 70%)}
+.pod{position:relative;z-index:1;grid-row:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;text-align:center;min-width:0}
+.pod1{grid-column:2;--glow:rgba(245,185,33,.34)}
+.pod2{grid-column:1;--glow:rgba(205,220,240,.30)}
+.pod3{grid-column:3;--glow:rgba(220,140,85,.30)}
+/* soft premium halo behind each cup, in its metal colour —
+   a plain radial gradient, so it costs no blur or animation */
+.pod::before{content:"";position:absolute;top:-4%;left:50%;width:135%;
+  aspect-ratio:1;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(circle,var(--glow) 0%,transparent 62%)}
+.podTrophy{position:relative;z-index:1;display:block;height:auto;
+  margin-bottom:-3px;flex:none;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.pod1 .podTrophy{width:84px;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(245,185,33,.5))}
+.pod2 .podTrophy{width:56px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 13px rgba(205,220,240,.45))}
+.pod3 .podTrophy{width:56px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 13px rgba(220,140,85,.45))}
+.podStep{position:relative;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;width:100%;padding:14px 4px 8px;
+  border-radius:12px 12px 4px 4px;border:1px solid rgba(227,207,255,.34);
+  border-bottom:0;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 24px -14px rgba(0,0,0,.8)}
+.podStep::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.05))}
+.podStep::after{content:"";position:absolute;top:0;right:0;bottom:0;width:14%;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.2))}
+.pod1 .podStep{height:96px;border-color:rgba(227,207,255,.55);
+  background:linear-gradient(180deg,#B517F2,#7A0BC0 58%,#4A0A78)}
+.pod2 .podStep{height:80px;
+  background:linear-gradient(180deg,#8E1CC4,#5B1490 58%,#340A5E)}
+.pod3 .podStep{height:66px;
+  background:linear-gradient(180deg,#6D159E,#43106E 58%,#260847)}
+.podAmt{position:relative;z-index:1;font-family:Montserrat,'Noto Sans Bengali',sans-serif;
+  font-weight:700;font-size:.95rem;line-height:1.2;color:#fff;white-space:nowrap;
+  text-shadow:0 0 12px rgba(255,255,255,.65),0 0 26px rgba(227,207,255,.45)}
+.podRank{position:relative;z-index:1;font-size:.62rem;font-weight:600;
+  line-height:1.25;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(243,232,255,.9);white-space:nowrap}
+.pod1 .podRank{color:#FFE9A8}
+.pod2 .podRank{color:#DCE6F2}
+.pod3 .podRank{color:#F2C49B}
 .podNote{margin-top:12px;text-align:center;font-size:.8rem;font-weight:600;
   color:var(--la)}
 @supports (container-type:inline-size){
   .prizeBreak{container-type:inline-size}
-  .podAmt{font-size:clamp(11px,4.4cqw,1.06rem)}
-  .podRank{font-size:clamp(9.5px,3.1cqw,.76rem)}
-  .podMedal{width:clamp(24px,6cqw,28px);height:clamp(24px,6cqw,28px)}
-  .pod1 .podMedal{width:clamp(28px,7cqw,32px);height:clamp(28px,7cqw,32px)}
-  .pod1 .podStep{height:clamp(34px,9.5cqw,48px)}
-  .pod2 .podStep{height:clamp(25px,7cqw,36px)}
-  .pod3 .podStep{height:clamp(17px,4.8cqw,25px)}
+  .podium{gap:clamp(6px,1.8cqw,12px)}
+  .pod1 .podTrophy{width:clamp(66px,20cqw,100px)}
+  .pod2 .podTrophy{width:clamp(44px,13.2cqw,66px)}
+  .pod3 .podTrophy{width:clamp(44px,13.2cqw,66px)}
+  .pod1 .podStep{height:clamp(76px,21cqw,108px)}
+  .pod2 .podStep{height:clamp(64px,17.5cqw,90px)}
+  .pod3 .podStep{height:clamp(54px,14.5cqw,76px)}
+  .podAmt{font-size:clamp(11.5px,4.7cqw,1.18rem)}
+  .podRank{font-size:clamp(7.5px,2.55cqw,.66rem)}
   .podNote{font-size:clamp(11px,3.4cqw,.84rem)}
 }
-/* narrowest cards wrap "1st runners-up" onto two lines; reserve
-   both lines there so the three amounts stay level */
-@container (max-width:260px){.podRank{min-height:2.6em}}
 @media(min-width:900px){
-  /* featured card: podium spans the full card width under both
-     columns, capped and centred so the steps stay podium-sized;
-     the rounds panel moves one row down to make room */
-  .card.feat .prizeBreak{grid-column:1/-1;grid-row:3;width:min(680px,100%);
-    margin-inline:auto}
-  .card.feat .panel{grid-row:4}
+  /* Featured card reads in the same order as every other segment
+     card: description, then the podium, then the rounds panel,
+     then See the rounds / Rulebook / Register. The wide card's
+     top row keeps the logo left and the meta right; under it the
+     description spans the card, and the podium sits truly centred
+     in the middle of the card — above the buttons, never under
+     them — at exactly the width the other segments' podiums get
+     inside their half-width cards (half the card's inner width,
+     less the cards gap and card padding). The button block is
+     centred at that same width under the podium, so BizMetrics
+     mirrors Ad/Pitch/Quiz instead of spreading wider or hanging
+     under the right-hand button column. */
+  .card.feat .desc{grid-column:1/-1;grid-row:2;text-align:center}
+  .card.feat .prizeBreak{grid-column:1/-1;grid-row:3;justify-self:center;
+    width:calc(50% - 40px);margin:26px auto 0;padding-top:0;border-top:0}
+  .card.feat .panel{grid-column:1/-1;grid-row:4}
+  .card.feat .acts{grid-column:1/-1;grid-row:5;justify-self:center;
+    width:calc(50% - 40px);margin:28px auto 0;padding-top:0;border-top:0}
+}
+@media(min-width:900px) and (max-width:1100px){
+  /* same match at Desktop-view widths, where card padding is 26px */
+  .card.feat .prizeBreak,.card.feat .acts{width:calc(50% - 36px)}
 }
 @media print{.prizeBreak{break-inside:avoid}}
 </style>
@@ -3509,7 +3553,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="caWarn"><b>Please note:</b> the discount applies only with a <b>valid Campus Ambassador code</b> entered in the form. Registration and payment will be verified — with an invalid code, the <b>full fee is due</b>.</p>
           <p id="selTotal" aria-live="polite"><span class="selLeft"><span class="selLbl" id="selLbl">Registration fee total</span><span id="selSummary">No competition selected yet</span><span class="selBreak" id="selBreak" hidden><span class="sbRow"><span>Subtotal</span><span id="selSub">৳0</span></span><span class="sbRow sbDisc"><span id="selDiscLbl">CA discount</span><span id="selDisc">−৳0</span></span></span></span><b id="selTotalAmt">৳0</b></p>
           <p class="er" id="e0" role="alert"></p>
-          <div class="regGo"><a id="formRegister" class="btn magnetic" href="https://docs.google.com/forms/d/e/1FAIpQLSd-NbVbH_ZzJNhcmKfswCqoJrrvN_Fw-UbNwcZFCZF3RHypCg/viewform" target="_blank" rel="noopener" aria-disabled="true">Register<span class="arr" aria-hidden="true">→</span></a></div>
+          <div class="regGo"><a id="formRegister" class="btn magnetic" href="https://docs.google.com/forms/d/e/1FAIpQLSd-NbVbH_ZzJNhcmKfswCqoJrrvN_Fw-UbNwcZFCZF3RHypCg/viewform" target="_blank" rel="noopener" aria-disabled="true">Register</a></div>
           <p class="regNext" id="regNext">Pick a competition above — each competition has its own registration form.</p>
           <div id="formPanel" hidden></div>
         </div>
@@ -3800,22 +3844,28 @@ var RULEBOOKS=[
   {p:7,href:'mailto:anushkamim@iut-dhaka.edu',x:29.6,y:83.8,w:52,h:2.5,label:'Email Anushka Islam Mim'}]},
  null];
 var BOOK_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>';
-/* Prize breakdown as a podium under the total: champion centre
-   and tallest, 1st runners-up left, 2nd runners-up right. The
-   DOM order stays champion-first for screen readers; CSS grid
-   columns place each step. Static gradients only — no extra
-   animation or images, so low-end phones pay nothing for it. */
+/* Prize breakdown as a trophy podium under the total: gold
+   champion trophy centre on the tallest bar, silver 1st
+   runners-up left, bronze 2nd runners-up right, each prize
+   written on its bar. The DOM order stays champion-first for
+   screen readers; CSS grid columns place each place. The
+   three trophy images are shared by all five podiums and
+   lazy-loaded, with intrinsic sizes so nothing shifts. */
 function prizeBreakHtml(c){
   var ranks=['Champion','1st runners-up','2nd runners-up'];
+  var cups=[['assets/trophy-gold.webp',330,456],
+            ['assets/trophy-silver.webp',240,356],
+            ['assets/trophy-bronze.webp',240,355]];
   return '<div class="prizeBreak" role="group" aria-label="Prize breakdown: champion '
     +c.bd[0]+', 1st runners-up '+c.bd[1]+', 2nd runners-up '+c.bd[2]
     +(c.bn?', '+c.bn.replace('+ ','plus '):'')+'">'
     +'<div class="podium" aria-hidden="true">'
     +c.bd.map(function(amt,j){
-      return '<span class="pod pod'+(j+1)+'"><span class="podMedal">'+(j+1)+'</span>'
-        +'<span class="podAmt">'+amt+'</span>'
-        +'<span class="podRank">'+ranks[j]+'</span>'
-        +'<span class="podStep"></span></span>';
+      return '<span class="pod pod'+(j+1)+'">'
+        +'<img class="podTrophy" src="'+cups[j][0]+'" width="'+cups[j][1]
+        +'" height="'+cups[j][2]+'" alt="" loading="lazy" decoding="async" draggable="false">'
+        +'<span class="podStep"><span class="podAmt">'+amt+'</span>'
+        +'<span class="podRank">'+ranks[j]+'</span></span></span>';
     }).join('')
     +'</div>'
     +(c.bn?'<p class="podNote" aria-hidden="true">'+c.bn+'</p>':'')
@@ -4293,8 +4343,8 @@ function syncSelectionUI(){
   btn.setAttribute('aria-disabled',ready?'false':'true');
   btn.href=single&&url?url:'#register';
   btn.innerHTML=single&&!url?'Form link coming soon'
-    :idx.length>1?'Complete your registrations<span class="arr" aria-hidden="true">→</span>'
-    :'Register<span class="arr" aria-hidden="true">→</span>';
+    :idx.length>1?'Complete your registrations'
+    :'Register';
   if(next)next.innerHTML=!chosen.length?'Pick a competition above — each competition has its own registration form.'
     :single&&url?'Opens the official <b>'+chosen[0].n+'</b> registration form in a new tab — <b>team details and payment</b> are completed there.'
     :single?'The <b>'+chosen[0].n+'</b> registration form link is coming soon — please check back shortly.'
@@ -4312,7 +4362,7 @@ function showFormPanel(){
     +idx.map(function(i){
       var c=C[i],url=FORM_URLS[i];
       return '<div class="fpRow"><span><span class="fpName">'+c.n+'</span> <span class="fpFee">· Fee '+(caOn()?'<s>'+fmtTk(c.fee)+'</s> <span class="fpCa">'+fmtTk(feeOf(c))+' with CA reference</span>':fmtTk(c.fee))+'</span></span>'
-        +(url?'<a class="btn fpBtn" href="'+url+'" target="_blank" rel="noopener">Open form<span class="arr" aria-hidden="true">→</span></a>'
+        +(url?'<a class="btn fpBtn" href="'+url+'" target="_blank" rel="noopener">Open form</a>'
              :'<span class="fpSoon">Form link coming soon</span>')
         +'</div>';
     }).join('');
@@ -4361,7 +4411,7 @@ function applyState(){
   });
   $$('.rb').forEach(function(b){
     var i=+b.dataset.c,c=C[i],open=segOpen(i);
-    b.innerHTML=(open?'Register for '+c.n:LBL.closed)+(open?'<span class="arr" aria-hidden="true">→</span>':'');
+    b.innerHTML=open?'Register for '+c.n:LBL.closed;
     b.disabled=!open;
   });
   /* the box only locks completely once every segment has closed;
