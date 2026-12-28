@@ -3326,6 +3326,161 @@ html.mMenuOpen .eyebrow i{animation-play-state:paused!important}
     padding-inline:24px;font-size:15px;white-space:nowrap}
 }
 @media print{.prizeBreak{break-inside:avoid}}
+
+/* ===== segment cards fill their frame (rearrange only) =====
+   Same pieces, same order, same style on all five segments —
+   nothing added, no new text. The cards read empty because the
+   pieces were small inside a big frame (worst on the wide
+   BizMetrics card, whose podium was held to half width). Now
+   every existing piece is scaled up to the frame: bigger logo
+   and ghost number, larger description and meta values, the
+   podium spanning the card's full inner width on BizMetrics
+   exactly as it already did on the other four, taller podium
+   bars with bigger trophies and prize figures, and the button
+   row spread across the full width under it. Card padding and
+   the gaps between rows come down, so the content — not empty
+   purple — is what fills each card, at phone, Desktop-view
+   and desktop widths alike. */
+.card{padding:26px 26px 24px;
+  background:radial-gradient(92% 56% at 50% 110%,rgba(195,15,254,.30),transparent 62%),
+  radial-gradient(130% 95% at 16% -10%,rgba(105,8,169,.34),transparent 56%),
+  linear-gradient(180deg,#130227 0%,#1D0539 44%,#2A0A4E 100%)}
+.card .num{top:16px;right:24px;font-size:3.5rem;
+  -webkit-text-stroke:1.3px rgba(227,207,255,.27)}
+.card.feat .num{font-size:4.6rem}
+.card .logoSlot{height:104px;margin:0 0 12px}
+.card.feat .logoSlot{height:134px}
+.card .logoSlot img.seg-biz{width:min(420px,100%)}
+.card .logoSlot img.seg-ad{width:min(312px,74%)}
+.card .logoSlot img.seg-pitch{width:min(396px,94%)}
+.card .logoSlot img.seg-quiz{width:min(390px,92%)}
+.card .logoSlot img.seg-poster{width:min(418px,98%)}
+.cardBody{padding-top:16px}
+.card .desc{font-size:1.08rem;line-height:1.55}
+.card .meta{margin-top:18px}
+.card .acts{padding-top:20px;gap:12px}
+.prizeBreak{margin-top:18px;padding-top:16px}
+.podium::before{left:0;right:0;bottom:-10px;height:64px;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(195,15,254,.5),transparent 70%)}
+.podStep{border-radius:16px 16px 5px 5px;padding:16px 6px 10px;gap:4px}
+.pod1 .podStep{border-color:rgba(255,233,168,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 34px -14px rgba(195,15,254,.75)}
+.podSpark{width:19px;height:19px}
+.podSpark.sb{width:12px;height:12px}
+.podNote{margin-top:14px}
+@supports (container-type:inline-size){
+  .card .meta b{font-size:clamp(.84rem,5.2cqw,1.5rem)}
+  .card .meta>div:nth-child(2) b{font-size:clamp(.76rem,4cqw,1.18rem)}
+  .card .meta span{font-size:clamp(.68rem,3.3cqw,.9rem)}
+  .podium{gap:clamp(7px,2.2cqw,16px)}
+  .pod1 .podTrophy{width:clamp(72px,24cqw,152px)}
+  .pod2 .podTrophy{width:clamp(58px,19cqw,120px)}
+  .pod3 .podTrophy{width:clamp(54px,17cqw,108px)}
+  .pod1 .podStep{height:clamp(84px,26cqw,172px)}
+  .pod2 .podStep{height:clamp(70px,21.5cqw,142px)}
+  .pod3 .podStep{height:clamp(60px,18cqw,120px)}
+  .podAmt{font-size:clamp(12.5px,5.6cqw,2rem)}
+  .podRank{font-size:clamp(8px,3cqw,.82rem)}
+  .podNote{font-size:clamp(11.5px,3.6cqw,.92rem)}
+}
+@media(min-width:900px){
+  .card .desc{min-height:2.95em}
+  .card.feat{column-gap:64px}
+  .card.feat .desc{font-size:1.18rem;min-height:0;margin-top:16px;padding-top:16px}
+  .card.feat .meta{margin-top:32px}
+  /* podium full width like every other segment, buttons spread
+     edge to edge under it at their normal pill size */
+  .card.feat .prizeBreak{width:100%;margin:24px 0 0}
+  .card.feat .acts{width:100%;justify-content:space-between;margin:22px 0 0}
+  @supports (container-type:inline-size){
+    .card.feat .meta .pz b{font-size:clamp(.84rem,6cqw,1.95rem)}
+  }
+}
+@media(min-width:900px) and (max-width:1100px){
+  .card{padding:24px 22px 22px}
+  .card.feat .prizeBreak{width:100%}
+  .card.feat .acts .roundsBtn,.card.feat .acts .btn{flex:none}
+}
+@media(max-width:700px){
+  .card{padding:22px 20px 20px}
+  .card .num{font-size:2.7rem;top:14px;right:18px}
+  .card.feat .num{font-size:2.7rem}
+  .card .logoSlot{height:80px;margin-bottom:10px}
+  .card.feat .logoSlot{height:100px}
+  .card .logoSlot img.seg-biz{width:min(320px,98%)}
+  .card .logoSlot img.seg-ad{width:min(238px,74%)}
+  .card .logoSlot img.seg-pitch{width:min(302px,94%)}
+  .card .logoSlot img.seg-quiz{width:min(298px,92%)}
+  .card .logoSlot img.seg-poster{width:min(318px,98%)}
+  .card .desc{font-size:1.02rem}
+  .card .meta{margin-top:16px}
+  .card .acts{padding-top:18px}
+  .prizeBreak{margin-top:16px;padding-top:14px}
+}
+
+/* ===== BizMetrics back to its first style (before centring) =====
+   Desktop / Desktop-view only; the other four segments keep the
+   filled style above, and phones keep the stacked card. The
+   featured card returns to the composition it had when the
+   podium first went in, before it was centred at half width:
+   logo top-left with the prize / teams / fee row beside it on
+   the right, description under the logo on the left, the See
+   the rounds / Rulebook / Register buttons in the right column
+   beside the description at their normal close pill size
+   (rounds + rulebook sharing a row, Register full width under
+   them, like every other segment), and the trophy podium
+   centred under that row at its first, narrower width — half
+   the card, the same width the other segments' podiums get
+   inside their half-width cards, not stretched full width —
+   so the shiny stars sit close beside the gold trophy again,
+   and the buttons stay close together, not spread edge to
+   edge. */
+@media(min-width:900px){
+  .card.feat{column-gap:52px}
+  .card.feat .num{font-size:3rem}
+  .card.feat .logoSlot{height:118px}
+  .card.feat .logoSlot img.seg-biz{width:min(380px,100%)}
+  .card.feat .meta{grid-column:2;grid-row:1;align-self:end;margin:0}
+  .card.feat .desc{grid-column:1;grid-row:2;font-size:1.05rem;
+    margin-top:20px;padding-top:20px}
+  .card.feat .acts:has(.ruleBtn){grid-column:2;grid-row:2;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;
+    justify-self:stretch;justify-content:normal;width:auto;
+    margin:20px 0 0;padding-top:20px;
+    border-top:1px solid rgba(227,207,255,.16)}
+  .card.feat .panel{grid-column:1/-1;grid-row:3}
+  .card.feat .prizeBreak{grid-column:1/-1;grid-row:4;justify-self:center;
+    width:calc(50% - 40px);margin:26px auto 0;padding-top:20px;
+    border-top:1px solid rgba(227,207,255,.16)}
+  .card.feat .podium{gap:12px}
+  .card.feat .podSpark.sa{left:8%;top:5%}
+  .card.feat .podSpark.sb{right:6%;top:19%}
+  .card.feat .podium::before{left:4%;right:4%;bottom:-6px;height:26px;
+    background:radial-gradient(50% 100% at 50% 100%,rgba(195,15,254,.38),transparent 70%)}
+  .card.feat .podStep{border-radius:12px 12px 4px 4px;padding:14px 4px 8px;gap:3px}
+  .card.feat .podSpark{width:14px;height:14px}
+  .card.feat .podSpark.sb{width:9px;height:9px}
+  @supports (container-type:inline-size){
+    .card.feat .meta b{font-size:clamp(.8rem,4.7cqw,1.15rem)}
+    .card.feat .meta>div:nth-child(2) b{font-size:clamp(.72rem,3.6cqw,.95rem)}
+    .card.feat .meta span{font-size:clamp(.66rem,3.1cqw,.8rem)}
+    .card.feat .meta .pz b{font-size:clamp(.78rem,5cqw,1.32rem)}
+    .card.feat .podium{gap:clamp(6px,1.8cqw,12px)}
+    .card.feat .pod1 .podTrophy{width:clamp(66px,20cqw,100px)}
+    .card.feat .pod2 .podTrophy{width:clamp(54px,16cqw,80px)}
+    .card.feat .pod3 .podTrophy{width:clamp(50px,14.5cqw,74px)}
+    .card.feat .pod1 .podStep{height:clamp(76px,21cqw,108px)}
+    .card.feat .pod2 .podStep{height:clamp(64px,17.5cqw,90px)}
+    .card.feat .pod3 .podStep{height:clamp(54px,14.5cqw,76px)}
+    .card.feat .podAmt{font-size:clamp(11.5px,4.7cqw,1.18rem)}
+    .card.feat .podRank{font-size:clamp(7.5px,2.55cqw,.66rem)}
+  }
+}
+@media(min-width:900px) and (max-width:1100px){
+  .card.feat .prizeBreak{width:calc(50% - 36px)}
+  .card.feat .acts .roundsBtn,.card.feat .acts .btn{
+    padding-inline:16px;font-size:14.5px;white-space:nowrap}
+}
 </style>
 </head>
 <body>
