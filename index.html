@@ -4093,16 +4093,72 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
 /* brands follows the PC background */
 #m-brands{background:radial-gradient(ellipse 55% 45% at 12% 20%,rgba(170,11,226,.26),transparent 65%),linear-gradient(180deg,rgba(61,10,99,.30),rgba(239,224,255,.92) 135%),#130227}
 }
+
+/* ===== mobile triangle-swap edition =====
+   The slanted triangle between segments is back with the colours
+   swapped: the stage showing through the slant (the triangle) is
+   light purple, every segment itself is dark purple. Register
+   buttons and the University/School-College tag follow the swap so
+   nothing blends into the dark card. Segment prize is now the
+   total pool with a podium breakdown. Desktop untouched. */
+@media(max-width:899px){
+/* top bar: logo mark, hamburger + Menu, Register */
+.m-top{gap:10px}
+.m-brand img{width:36px;height:36px}
+.m-menuBtn{min-height:42px;height:42px;padding:0 16px;gap:9px;border:1px solid rgba(227,207,255,.5);color:#fff;font-weight:600;font-size:.86rem}
+#mRoot .m-regPill{margin-left:auto}
+/* hero: Total prize pool label text/background swapped, amount white */
+.m-poolLbl{background:#6908A9;color:#fff;border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 20px rgba(19,2,39,.5)}
+.m-poolAmt,.m-poolTk,.m-poolOut{color:#fff;-webkit-text-stroke:0;text-shadow:0 6px 0 rgba(19,2,39,.35),0 18px 42px rgba(19,2,39,.45)}
+/* triangle stage: light purple shows through every slant */
+#m-comp{background:linear-gradient(180deg,#8F0BC7,#A80BE3 52%,#8F0BC7);color:#fff}
+#m-comp .m-kick{color:#fff}
+#m-comp .m-kick .m-kno{color:rgba(255,255,255,.8)}
+#m-comp .m-h2{color:#fff}
+#m-comp .m-h2 .m-out{color:transparent;-webkit-text-stroke:2px #fff}
+#m-comp .m-lede{color:rgba(255,255,255,.94)}
+#m-comp .m-lede b{color:#fff}
+.m-groupHead h3{color:#fff}
+.m-groupHead i{background:repeating-linear-gradient(90deg,#fff 0 10px,transparent 10px 18px)}
+/* segments: dark purple */
+#m-card0{background:linear-gradient(140deg,#130227,#2A0750 62%,#3D0A63)}
+#m-card1{background:linear-gradient(220deg,#130227,#2A0750 58%,#3D0A63)}
+#m-card2{background:linear-gradient(140deg,#1D0440,#2A0750 60%,#130227)}
+#m-card3{background:linear-gradient(220deg,#130227,#2A0750 58%,#3D0A63)}
+#m-card4{background:linear-gradient(140deg,#130227,#2A0750 62%,#3D0A63)}
+.m-card::before{top:24px;right:20px;font-size:4.2rem;-webkit-text-stroke:2px rgba(233,184,255,.38)}
+/* type tag: light lavender on dark, never blends */
+.m-cardTag{background:#E9B8FF;color:#2A0750;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+/* meta chips readable on dark */
+.m-meta div{background:rgba(170,11,226,.26)}
+.m-meta .m-prize{background:none}
+/* Register follows the swap: light purple on the dark segment */
+#mRoot .m-card .m-cardActs .m-btnGo{background:linear-gradient(120deg,#AA0BE2,#C30FFE);color:#fff;border:1px solid rgba(255,255,255,.65);box-shadow:0 12px 28px rgba(195,15,254,.45)}
+/* prize podium: champion raised in the middle */
+.m-podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px;align-items:end;margin-top:10px}
+.m-pod{min-width:0;text-align:center;padding:14px 4px 10px;border-radius:16px 16px 12px 12px;background:rgba(170,11,226,.24);border:1px solid rgba(233,184,255,.38)}
+.m-pod b{display:block;font-family:Montserrat,Poppins,sans-serif;font-weight:600;font-size:clamp(.74rem,3.6vw,.95rem);color:#fff;white-space:nowrap}
+.m-pod span{display:block;margin-top:4px;font-size:.54rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E9B8FF;line-height:1.45}
+.m-pod1{order:1;padding-top:18px}
+.m-pod2{order:3;padding-top:10px}
+.m-podChamp{order:2;padding:24px 4px 14px;background:linear-gradient(165deg,#AA0BE2,#C30FFE);border-color:rgba(255,255,255,.75);box-shadow:0 16px 32px -12px rgba(195,15,254,.85)}
+.m-podChamp b{font-size:clamp(.86rem,4.2vw,1.08rem)}
+.m-podChamp span{color:#fff}
+.m-podBen{order:4;grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:10px;padding:9px 12px;border-radius:999px;background:rgba(233,184,255,.16);border:1px dashed rgba(233,184,255,.55)}
+.m-podBen b{font-family:Montserrat,Poppins,sans-serif;font-weight:600;font-size:.9rem;color:#fff;white-space:nowrap}
+.m-podBen span{font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#E9B8FF;white-space:nowrap}
+/* Season 3: new deep background, no labels, no tap hint */
+#m-seasons{background:radial-gradient(90% 30% at 92% 0%,rgba(195,15,254,.34),transparent 60%),linear-gradient(180deg,#130227,#2A0750 72%,#3D0A63);padding-bottom:58px}
+#m-seasons .m-champ{border-color:rgba(233,184,255,.42);background:#1D0440}
+}
 </style>
 </head>
 <body>
 <div id="mRoot">
 <nav class="m-top" aria-label="Main">
-  <a class="m-brand" href="#m-top" aria-label="Beyond the Metrics, back to top"><img src="assets/icon.webp" alt="" width="128" height="127" decoding="async"><span>BEYOND THE METRICS<small>SEASON 4 · 2027</small></span></a>
-  <div class="m-topBtns">
-    <button type="button" class="m-menuBtn" id="mMenuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="mSheet"><i aria-hidden="true"></i></button>
-    <a class="m-regPill" href="#m-register" data-m-reg>Register</a>
-  </div>
+  <a class="m-brand" href="#m-top" aria-label="Beyond the Metrics, back to top"><img src="assets/icon.webp" alt="" width="128" height="127" decoding="async"></a>
+  <button type="button" class="m-menuBtn" id="mMenuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="mSheet"><i aria-hidden="true"></i>Menu</button>
+  <a class="m-regPill" href="#m-register" data-m-reg>Register</a>
 </nav>
 
 <div class="m-sheet" id="mSheet" aria-hidden="true">
@@ -4112,14 +4168,14 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <div class="m-compSub" id="mCompSub"><div class="m-compSubIn">
       <p class="m-sheetGroup">University Based</p>
       <div class="m-sheetSegs">
-        <a href="#m-card0" aria-label="BizMetrics, champion prize ৳2,00,000"><small>01</small><span>BizMetrics</span><b>৳2,00,000</b></a>
-        <a href="#m-card1" aria-label="AdMetrics, champion prize ৳60,000"><small>02</small><span>AdMetrics</span><b>৳60,000</b></a>
-        <a href="#m-card2" aria-label="PitchMetrics, champion prize ৳30,000"><small>03</small><span>PitchMetrics</span><b>৳30,000</b></a>
+        <a href="#m-card0" aria-label="BizMetrics, total prize pool ৳4,00,000"><small>01</small><span>BizMetrics</span><b>৳4,00,000</b></a>
+        <a href="#m-card1" aria-label="AdMetrics, total prize pool ৳1,50,000"><small>02</small><span>AdMetrics</span><b>৳1,50,000</b></a>
+        <a href="#m-card2" aria-label="PitchMetrics, total prize pool ৳75,000"><small>03</small><span>PitchMetrics</span><b>৳75,000</b></a>
       </div>
       <p class="m-sheetGroup">School/College Based</p>
       <div class="m-sheetSegs">
-        <a href="#m-card3" aria-label="QuizMetrics, champion prize ৳8,000"><small>04</small><span>QuizMetrics</span><b>৳8,000</b></a>
-        <a href="#m-card4" aria-label="PosterMetrics, champion prize ৳5,000"><small>05</small><span>PosterMetrics</span><b>৳5,000</b></a>
+        <a href="#m-card3" aria-label="QuizMetrics, total prize pool ৳15,000"><small>04</small><span>QuizMetrics</span><b>৳15,000</b></a>
+        <a href="#m-card4" aria-label="PosterMetrics, total prize pool ৳10,000"><small>05</small><span>PosterMetrics</span><b>৳10,000</b></a>
       </div>
       <a class="m-compAll" href="#m-comp">View all competitions</a>
     </div></div>
@@ -4179,11 +4235,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <img class="m-segLogo" src="assets/bizmetrics-560.webp" srcset="assets/bizmetrics-560.webp 560w, assets/bizmetrics.webp 960w" sizes="72vw" alt="" width="960" height="293" loading="lazy" decoding="async">
     <p class="m-cardDesc">Solve a real business case, build your strategy, and present your answer to the judges.</p>
     <div class="m-meta">
-      <div class="m-prize"><b>৳2,00,000</b><span>Champion prize</span></div>
+      <div class="m-prize"><b>৳4,00,000</b><span>Total prize pool</span></div>
       <div><b>Teams of 2–4</b><span>Who can enter</span></div>
       <div><b>৳680</b><span>Registration fee</span></div>
     </div>
-    <div class="m-prizes" aria-label="BizMetrics other prizes"><div><b>৳1,20,000</b><span>2nd prize</span></div><div><b>৳80,000</b><span>3rd prize</span></div></div>
+    <div class="m-podium" aria-label="BizMetrics prize breakdown"><div class="m-pod m-podChamp"><b>৳2,00,000</b><span>Champion</span></div><div class="m-pod m-pod1"><b>৳1,20,000</b><span>1st runners-up</span></div><div class="m-pod m-pod2"><b>৳80,000</b><span>2nd runners-up</span></div></div>
     <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Online case</li><li>Round 2: Online presentation</li><li>Final: Presentation at IUT</li></ol>
     </details>
@@ -4199,12 +4255,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <img class="m-segLogo" src="assets/admetrics-560.webp" srcset="assets/admetrics-560.webp 560w, assets/admetrics.webp 960w" sizes="72vw" alt="" width="960" height="303" loading="lazy" decoding="async">
     <p class="m-cardDesc">Make an advertisement that solves a case and share it on social media.</p>
     <div class="m-meta">
-      <div class="m-prize"><b>৳60,000</b><span>Champion prize</span></div>
+      <div class="m-prize"><b>৳1,50,000</b><span>Total prize pool</span></div>
       <div><b>Teams of 2–4</b><span>Who can enter</span></div>
       <div><b>৳580</b><span>Registration fee</span></div>
     </div>
-    <div class="m-prizes" aria-label="AdMetrics other prizes"><div><b>৳40,000</b><span>2nd prize</span></div><div><b>৳25,000</b><span>3rd prize</span></div><div><b>৳25,000</b><span>Other benefits</span></div>
-    </div>
+    <div class="m-podium" aria-label="AdMetrics prize breakdown"><div class="m-pod m-podChamp"><b>৳60,000</b><span>Champion</span></div><div class="m-pod m-pod1"><b>৳40,000</b><span>1st runners-up</span></div><div class="m-pod m-pod2"><b>৳25,000</b><span>2nd runners-up</span></div><div class="m-podBen"><b>৳25,000</b><span>Other benefits</span></div></div>
     <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Online case &amp; OVC</li><li>Final: Decided by live vote</li></ol>
     </details>
@@ -4220,12 +4275,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <img class="m-segLogo" src="assets/pitchmetrics-560.webp" srcset="assets/pitchmetrics-560.webp 560w, assets/pitchmetrics.webp 960w" sizes="72vw" alt="" width="960" height="230" loading="lazy" decoding="async">
     <p class="m-cardDesc">Pitch alone, from a video to a corporate debate.</p>
     <div class="m-meta">
-      <div class="m-prize"><b>৳30,000</b><span>Champion prize</span></div>
+      <div class="m-prize"><b>৳75,000</b><span>Total prize pool</span></div>
       <div><b>Individuals</b><span>Who can enter</span></div>
       <div><b>৳480</b><span>Registration fee</span></div>
     </div>
-    <div class="m-prizes" aria-label="PitchMetrics other prizes"><div><b>৳20,000</b><span>2nd prize</span></div><div><b>৳10,000</b><span>3rd prize</span></div><div><b>৳15,000</b><span>Other benefits</span></div>
-    </div>
+    <div class="m-podium" aria-label="PitchMetrics prize breakdown"><div class="m-pod m-podChamp"><b>৳30,000</b><span>Champion</span></div><div class="m-pod m-pod1"><b>৳20,000</b><span>1st runners-up</span></div><div class="m-pod m-pod2"><b>৳10,000</b><span>2nd runners-up</span></div><div class="m-podBen"><b>৳15,000</b><span>Other benefits</span></div></div>
     <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Video pitch</li><li>Round 2: Online group discussion</li><li>Final: Corporate debate</li></ol>
     </details>
@@ -4243,10 +4297,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <img class="m-segLogo" src="assets/quizmetrics-560.webp" srcset="assets/quizmetrics-560.webp 560w, assets/quizmetrics.webp 960w" sizes="72vw" alt="" width="960" height="212" loading="lazy" decoding="async">
     <p class="m-cardDesc">Race to the buzzer in a team quiz.</p>
     <div class="m-meta">
-      <div class="m-prize"><b>৳8,000</b><span>Champion prize</span></div>
+      <div class="m-prize"><b>৳15,000</b><span>Total prize pool</span></div>
       <div><b>Teams of 3</b><span>Who can enter</span></div>
       <div><b>৳450</b><span>Registration fee</span></div>
     </div>
+    <div class="m-podium" aria-label="QuizMetrics prize breakdown"><div class="m-pod m-podChamp"><b>৳8,000</b><span>Champion</span></div><div class="m-pod m-pod1"><b>৳5,000</b><span>1st runners-up</span></div><div class="m-pod m-pod2"><b>৳2,000</b><span>2nd runners-up</span></div></div>
     <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Written Olympiad</li><li>Final: Buzzer round</li></ol>
     </details>
@@ -4262,10 +4317,11 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <img class="m-segLogo" src="assets/postermetrics-560.webp" srcset="assets/postermetrics-560.webp 560w, assets/postermetrics.webp 960w" sizes="72vw" alt="" width="960" height="230" loading="lazy" decoding="async">
     <p class="m-cardDesc">Design a poster on a topic from a list.</p>
     <div class="m-meta">
-      <div class="m-prize"><b>৳5,000</b><span>Champion prize</span></div>
+      <div class="m-prize"><b>৳10,000</b><span>Total prize pool</span></div>
       <div><b>Teams of 3</b><span>Who can enter</span></div>
       <div><b>৳310</b><span>Registration fee</span></div>
     </div>
+    <div class="m-podium" aria-label="PosterMetrics prize breakdown"><div class="m-pod m-podChamp"><b>৳5,000</b><span>Champion</span></div><div class="m-pod m-pod1"><b>৳3,000</b><span>1st runners-up</span></div><div class="m-pod m-pod2"><b>৳2,000</b><span>2nd runners-up</span></div></div>
     <details class="m-rounds"><summary>See the rounds<span class="m-chev" aria-hidden="true">+</span></summary>
       <ol><li>Round 1: Selection of topic from the rulebook</li><li>Final: Judged on design, creativity and presentation on campus</li></ol>
     </details>
@@ -4298,32 +4354,27 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <button type="button" data-m-champ="0" aria-label="Enlarge photo: Season 3 champions together at the grand finale">
       <img src="assets/champions/season3-champions-group-800.webp" srcset="assets/champions/season3-champions-group-800.webp 800w, assets/champions/season3-champions-group.webp 1600w" sizes="calc(100vw - 40px)" alt="Season 3 champions together on stage at the grand finale, confetti falling" width="1600" height="1046" loading="lazy" decoding="async">
     </button>
-    <span class="m-champTag">Season 3 · <b>Grand finale</b></span>
   </figure>
   <div class="m-champGrid">
     <figure class="m-champ m-rv">
       <button type="button" data-m-champ="1" aria-label="Enlarge photo: BizMetrics Season 3 champion">
         <img src="assets/champions/bizmetrics-s3-champion-480.webp" srcset="assets/champions/bizmetrics-s3-champion-480.webp 480w, assets/champions/bizmetrics-s3-champion-640.webp 640w" sizes="46vw" alt="BizMetrics Season 3 champion team holding their trophy and cheque on stage" width="880" height="880" loading="lazy" decoding="async">
       </button>
-      <span class="m-champTag">BizMetrics <b>Champion</b></span>
     </figure>
     <figure class="m-champ m-rv">
       <button type="button" data-m-champ="2" aria-label="Enlarge photo: AdMetrics Season 3 champion">
         <img src="assets/champions/admetrics-s3-champion-480.webp" sizes="46vw" alt="AdMetrics Season 3 champion team holding their trophy and cheque on stage" width="880" height="880" loading="lazy" decoding="async">
       </button>
-      <span class="m-champTag">AdMetrics <b>Champion</b></span>
     </figure>
     <figure class="m-champ m-rv">
       <button type="button" data-m-champ="3" aria-label="Enlarge photo: PitchMetrics Season 3 champion">
         <img src="assets/champions/pitchmetrics-s3-champion-480.webp" sizes="46vw" alt="PitchMetrics Season 3 champion holding the trophy and cheque on stage" width="880" height="880" loading="lazy" decoding="async">
       </button>
-      <span class="m-champTag">PitchMetrics <b>Champion</b></span>
     </figure>
     <figure class="m-champ m-rv">
       <button type="button" data-m-champ="4" aria-label="Enlarge photo: QuizMetrics Season 3 champion">
         <img src="assets/champions/quizmetrics-s3-champion-640.webp" sizes="46vw" alt="QuizMetrics Season 3 champion team holding their trophy and cheque on stage" width="1120" height="840" loading="lazy" decoding="async">
       </button>
-      <span class="m-champTag">QuizMetrics <b>Champion</b></span>
     </figure>
   </div>
   <div style="height:12px"></div>
@@ -4331,9 +4382,7 @@ background:radial-gradient(ellipse 70% 34% at 92% 0%,rgba(195,15,254,.26),transp
     <button type="button" data-m-champ="5" aria-label="Enlarge photo: PosterMetrics Season 3 champion">
       <img src="assets/champions/postermetrics-s3-champion-640.webp" srcset="assets/champions/postermetrics-s3-champion-640.webp 640w, assets/champions/postermetrics-s3-champion.webp 1120w" sizes="calc(100vw - 40px)" alt="PosterMetrics Season 3 champion team holding their trophy and cheque on stage" width="1120" height="746" loading="lazy" decoding="async">
     </button>
-    <span class="m-champTag">PosterMetrics <b>Champion</b></span>
   </figure>
-  <p class="m-tapHint">Tap a photo to see it full screen.</p>
 </div></section>
 
 <section class="m-sec" id="m-brands"><div class="m-wrap">
